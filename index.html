@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>just go to china — Shenzhen</title>
+<meta name="description" content="The practical, no-nonsense field guide to actually getting to China. Visas, flights, the firewall, eSIMs, payments, the metro. Starting with Shenzhen." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<style>
+  :root{
+    --ink:#15211d;
+    --ink-soft:#3a453f;
+    --paper:#f3f2ec;
+    --card:#fbfbf6;
+    --cinnabar:#d6402f;
+    --cinnabar-deep:#b5331f;
+    --jade:#1f7a5e;
+    --line:#ddd9cc;
+    --amber:#caa23a;
+    --disp:"Space Grotesk",sans-serif;
+    --body:"Hanken Grotesk",sans-serif;
+    --mono:"Space Mono",monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:17px;
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  .wrap{max-width:980px;margin:0 auto;padding:0 26px;}
+
+  /* ---------- masthead ---------- */
+  .masthead{background:var(--ink);color:var(--paper);position:relative;overflow:hidden;}
+  .masthead .wrap{padding-top:46px;padding-bottom:48px;}
+  .topline{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;
+    color:#8fa39a;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+    border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:14px;margin-bottom:34px;
+  }
+  .mast-grid{display:flex;align-items:center;gap:32px;flex-wrap:wrap;}
+  .mast-text{flex:1 1 380px;min-width:280px;}
+  h1{
+    font-family:var(--disp);font-weight:700;line-height:.98;letter-spacing:-.02em;
+    font-size:clamp(40px,8vw,76px);margin:0 0 18px;
+  }
+  h1 .lc{display:block;color:var(--paper);}
+  h1 .cn{display:block;color:var(--cinnabar);font-size:.42em;letter-spacing:.04em;margin-top:8px;font-weight:600;}
+  .thesis{font-size:clamp(17px,2.4vw,20px);color:#c9d2cb;max-width:30em;margin:0;}
+  .thesis b{color:var(--paper);font-weight:600;}
+
+  /* ---------- the seal / chop ---------- */
+  .seal-hold{flex:0 0 auto;}
+  .seal{
+    width:138px;height:138px;border-radius:50%;
+    border:3px solid var(--cinnabar);
+    display:grid;place-items:center;position:relative;
+    transform:rotate(-7deg);
+    box-shadow:inset 0 0 0 5px rgba(214,64,47,.16);
+  }
+  .seal::after{
+    content:"";position:absolute;inset:9px;border-radius:50%;
+    border:1px solid rgba(214,64,47,.5);
+  }
+  .seal .ch{font-family:var(--disp);font-weight:700;color:var(--cinnabar);font-size:60px;line-height:1;}
+  .seal .ring{
+    position:absolute;bottom:15px;font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;
+    color:var(--cinnabar);text-transform:uppercase;
+  }
+  @keyframes stampin{
+    0%{opacity:0;transform:rotate(-7deg) scale(1.55);}
+    60%{opacity:1;transform:rotate(-7deg) scale(.94);}
+    100%{opacity:1;transform:rotate(-7deg) scale(1);}
+  }
+  .seal{animation:stampin .5s cubic-bezier(.2,.8,.2,1) both;}
+
+  /* ---------- city select ---------- */
+  .cities{border-bottom:1px solid var(--line);background:var(--card);}
+  .cities .wrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px;}
+  .cities .lab{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);margin-right:6px;}
+  .city{
+    font-family:var(--disp);font-weight:600;font-size:14px;letter-spacing:.01em;
+    padding:5px 13px;border:1px solid var(--line);border-radius:2px;background:transparent;color:var(--ink-soft);
+  }
+  .city.on{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+  .city.soon{opacity:.5;}
+  .city.soon::after{content:" · soon";font-family:var(--mono);font-size:9px;letter-spacing:.1em;}
+  a.city{text-decoration:none;transition:border-color .15s ease,color .15s ease;}
+  a.city:hover{border-color:var(--ink-soft);color:var(--ink);}
+
+  /* ---------- checklist ---------- */
+  section{padding:54px 0;}
+  .checklist{background:var(--ink);color:var(--paper);}
+  .checklist h2{color:var(--paper);}
+  .checklist .eyebrow{color:#8fa39a;}
+  .clist{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:2px;}
+  .clist li{
+    display:flex;gap:16px;align-items:flex-start;padding:16px 0;
+    border-top:1px solid rgba(255,255,255,.13);
+  }
+  .clist li:last-child{border-bottom:1px solid rgba(255,255,255,.13);}
+  .clist .tick{
+    flex:0 0 auto;width:26px;height:26px;border:1.5px solid var(--jade);border-radius:50%;
+    display:grid;place-items:center;color:var(--jade);font-size:14px;margin-top:1px;
+  }
+  .clist .ct{flex:1;}
+  .clist .ct b{font-family:var(--disp);font-weight:600;display:block;color:var(--paper);}
+  .clist .ct span{color:#c2ccc5;font-size:15.5px;}
+
+  /* ---------- index / TOC ---------- */
+  .index .wrap{padding-top:0;}
+  .toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:var(--card);}
+  .toc a{
+    text-decoration:none;display:flex;gap:14px;align-items:baseline;padding:18px 20px;
+    border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+    transition:background .15s ease;
+  }
+  .toc a:hover{background:var(--paper);}
+  .toc .num{font-family:var(--mono);font-size:12px;color:var(--cinnabar-deep);font-weight:700;}
+  .toc .nm{font-family:var(--disp);font-weight:600;font-size:16px;}
+
+  /* ---------- section headers ---------- */
+  .eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--cinnabar-deep);margin:0 0 10px;}
+  h2{font-family:var(--disp);font-weight:700;letter-spacing:-.015em;font-size:clamp(26px,4.4vw,38px);line-height:1.04;margin:0;}
+  .sec-head{display:flex;gap:20px;align-items:flex-start;margin-bottom:30px;}
+  .stamp-no{
+    flex:0 0 auto;font-family:var(--mono);font-weight:700;font-size:15px;color:var(--cinnabar-deep);
+    border:1.5px solid var(--cinnabar);border-radius:3px;padding:7px 10px;transform:rotate(-4deg);
+    line-height:1;margin-top:6px;
+  }
+
+  /* ---------- Q & A ---------- */
+  .qa{border-top:1px solid var(--line);}
+  .qa-item{border-bottom:1px solid var(--line);padding:24px 0;}
+  .q{font-family:var(--disp);font-weight:600;font-size:19px;line-height:1.28;margin:0 0 10px;letter-spacing:-.005em;}
+  .a{margin:0;color:var(--ink-soft);}
+  .a p{margin:0 0 12px;}
+  .a p:last-child{margin-bottom:0;}
+  .a b,.a strong{color:var(--ink);font-weight:600;}
+  .a ul{margin:8px 0 0;padding-left:0;list-style:none;}
+  .a li{padding:6px 0 6px 22px;position:relative;}
+  .a li::before{content:"›";position:absolute;left:2px;color:var(--cinnabar);font-weight:700;}
+  .mono{font-family:var(--mono);font-size:.86em;background:rgba(21,33,29,.06);padding:1px 6px;border-radius:3px;color:var(--ink);}
+  .note{display:block;margin-top:12px;padding:12px 16px;border-left:3px solid var(--amber);background:rgba(202,162,58,.09);font-size:15px;color:var(--ink-soft);border-radius:0 3px 3px 0;}
+  .note b{color:var(--ink);}
+
+  /* ---------- huaqiangbei hotel cards ---------- */
+  .hqb{margin:6px 0 38px;}
+  .hqb-lead{font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--cinnabar-deep);margin:0 0 4px;}
+  .hqb-sub{margin:0 0 22px;color:var(--ink-soft);font-size:15.5px;}
+  .hcards{display:grid;gap:16px;}
+  .hcard{
+    border:1px solid var(--line);border-radius:3px;background:var(--card);
+    padding:22px 24px;position:relative;overflow:hidden;
+  }
+  .hcard::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--cinnabar);
+  }
+  .hcard.budget::before{background:var(--jade);}
+  .hcard.mid::before{background:var(--amber);}
+  .hcard-top{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;}
+  .hcard .tier{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--cinnabar-deep);}
+  .hcard.budget .tier{color:var(--jade);}
+  .hcard.mid .tier{color:#9a7a1e;}
+  .hcard .price{font-family:var(--mono);font-size:13px;color:var(--ink);font-weight:700;}
+  .hcard h3{font-family:var(--disp);font-weight:700;font-size:21px;letter-spacing:-.01em;margin:8px 0 1px;line-height:1.1;}
+  .hcard .cn{font-family:var(--body);font-weight:500;color:var(--ink-soft);font-size:14px;margin:0 0 10px;}
+  .hcard .who{margin:0 0 12px;color:var(--ink-soft);}
+  .hcard .who b{color:var(--ink);font-weight:600;}
+  .hcard .meta{font-family:var(--mono);font-size:12px;color:var(--ink-soft);line-height:1.8;border-top:1px dashed var(--line);padding-top:11px;}
+  .hcard .meta span{color:var(--ink);}
+  .hcard.flag{border-style:dashed;}
+  .hcard .confirm{display:block;margin-top:10px;font-family:var(--body);font-size:13.5px;color:#9a7a1e;}
+  @media (min-width:760px){.hcards{grid-template-columns:1fr;}}
+
+  /* ---------- arrival steps ---------- */
+  .steps{list-style:none;counter-reset:step;margin:6px 0 0;padding:0;}
+  .steps li{counter-increment:step;position:relative;padding:0 0 26px 58px;}
+  .steps li::before{
+    content:counter(step,decimal-leading-zero);position:absolute;left:0;top:-2px;
+    width:40px;height:40px;border:1.5px solid var(--cinnabar);border-radius:50%;
+    display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:13px;
+    color:var(--cinnabar-deep);background:var(--card);
+  }
+  .steps li::after{content:"";position:absolute;left:19px;top:40px;bottom:0;width:1.5px;background:var(--line);}
+  .steps li:last-child{padding-bottom:0;}
+  .steps li:last-child::after{display:none;}
+  .steps b{font-family:var(--disp);font-weight:600;font-size:17.5px;display:block;margin-bottom:3px;letter-spacing:-.005em;color:var(--ink);}
+  .steps p{margin:0;color:var(--ink-soft);}
+
+  /* ---------- district explainer ---------- */
+  .band{margin-top:30px;}
+  .band-h{font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--cinnabar-deep);margin:0 0 14px;display:flex;align-items:center;gap:14px;}
+  .band-h::after{content:"";flex:1;height:1px;background:var(--line);}
+  .dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:14px;}
+  .dcard{border:1px solid var(--line);border-radius:3px;background:var(--card);padding:17px 19px;border-top:3px solid var(--cinnabar);}
+  .dcard.fac{border-top-color:var(--amber);}
+  .dcard.sea{border-top-color:var(--jade);}
+  .dcard .dtag{font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--cinnabar-deep);}
+  .dcard.fac .dtag{color:#9a7a1e;}
+  .dcard.sea .dtag{color:var(--jade);}
+  .dcard h4{font-family:var(--disp);font-weight:700;font-size:18px;margin:6px 0 0;letter-spacing:-.01em;line-height:1.1;}
+  .dcard h4 .dcn{font-family:var(--body);font-weight:500;color:var(--ink-soft);font-size:13px;margin-left:2px;}
+  .dcard p{margin:8px 0 0;color:var(--ink-soft);font-size:14.5px;line-height:1.5;}
+
+  /* ---------- district map ---------- */
+  #szmap{height:460px;width:100%;border:1px solid var(--line);border-radius:3px;margin:8px 0 0;background:#e8e7df;z-index:0;}
+  .leaflet-container{font-family:var(--body);}
+  .szlabel{
+    background:rgba(251,251,246,.88);border:1px solid var(--line);border-radius:3px;
+    box-shadow:none;color:var(--ink);font-family:var(--disp);font-weight:600;font-size:11.5px;
+    padding:1px 6px;white-space:nowrap;
+  }
+  .szlabel::before{display:none;}
+  .leaflet-popup-content{font-family:var(--body);font-size:14px;margin:11px 14px;}
+  .leaflet-popup-content b{font-family:var(--disp);}
+  .maplegend{display:flex;flex-wrap:wrap;gap:18px;margin:14px 0 2px;font-size:13.5px;color:var(--ink-soft);}
+  .maplegend span{display:inline-flex;align-items:center;gap:7px;}
+  .maplegend i{width:12px;height:12px;border-radius:50%;display:inline-block;border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.12);}
+  .mapnote{font-family:var(--mono);font-size:11px;color:var(--ink-soft);margin:6px 0 0;letter-spacing:.02em;}
+  @media (max-width:620px){ #szmap{height:360px;} }
+
+  /* ---------- why shenzhen ---------- */
+  .rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(264px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:3px;overflow:hidden;margin-top:8px;}
+  .rcard{background:var(--card);padding:22px 23px;}
+  .rcard .rn{font-family:var(--mono);font-weight:700;font-size:13px;color:var(--cinnabar-deep);letter-spacing:.04em;}
+  .rcard h4{font-family:var(--disp);font-weight:700;font-size:18.5px;margin:7px 0 8px;letter-spacing:-.01em;line-height:1.16;}
+  .rcard p{margin:0;color:var(--ink-soft);font-size:15px;line-height:1.52;}
+  .rcard p b{color:var(--ink);font-weight:600;}
+  .rcard a{color:var(--cinnabar-deep);text-decoration:none;border-bottom:1px solid rgba(181,51,31,.4);}
+  .rcard a:hover{border-bottom-color:var(--cinnabar-deep);}
+
+  /* ---------- what to do ---------- */
+  .credit{font-size:13.5px;color:var(--ink-soft);margin:0 0 10px;padding:12px 16px;border-left:3px solid var(--jade);background:rgba(31,122,94,.07);border-radius:0 3px 3px 0;line-height:1.5;}
+  .credit a{color:var(--jade);text-decoration:none;border-bottom:1px solid rgba(31,122,94,.4);}
+  .dolist{list-style:none;margin:4px 0 0;padding:0;}
+  .dolist li{padding:15px 0;border-top:1px solid var(--line);}
+  .dolist li:first-child{border-top:none;padding-top:2px;}
+  .dolist .doname{font-family:var(--disp);font-weight:600;font-size:16.5px;color:var(--ink);}
+  .dolist .dometa{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--cinnabar-deep);margin-left:10px;}
+  .dolist p{margin:5px 0 0;color:var(--ink-soft);font-size:14.5px;line-height:1.52;}
+  .dolist p b{color:var(--ink);font-weight:600;}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--ink);color:#c2ccc5;padding:40px 0;font-size:14px;}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:18px;align-items:center;}
+  footer a{color:var(--paper);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3);}
+  footer .stampfoot{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8fa39a;}
+
+  :focus-visible{outline:3px solid var(--amber);outline-offset:2px;}
+
+  @media (max-width:620px){
+    body{font-size:16px;}
+    .wrap{padding:0 18px;}
+    .sec-head{gap:14px;}
+    .toc a{padding:15px 16px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .seal{animation:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== MASTHEAD ===================== -->
+<header class="masthead">
+  <div class="wrap">
+    <div class="topline">
+      <span>justgotochina.com</span>
+      <span>Field guide · entry &amp; logistics</span>
+      <span>City file 01 / Shenzhen 深圳</span>
+    </div>
+    <div class="mast-grid">
+      <div class="mast-text">
+        <h1>
+          <span class="lc">just go</span>
+          <span class="lc">to china</span>
+          <span class="cn">来 · 入境指南</span>
+        </h1>
+        <p class="thesis">The questions people actually ask me before they fly. <b>How it really works</b> — visas, flights, the firewall, payments, the metro. No fluff. Starting with Shenzhen.</p>
+      </div>
+      <div class="seal-hold">
+        <div class="seal" aria-hidden="true">
+          <span class="ch">来</span>
+          <span class="ring">cleared · 入境</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== CITY SELECT ===================== -->
+<nav class="cities" aria-label="City">
+  <div class="wrap">
+    <span class="lab">City file</span>
+    <span class="city on">Shenzhen 深圳</span>
+    <a class="city" href="hongkong.html">Hong Kong 香港</a>
+    <span class="city soon">Guangzhou</span>
+    <span class="city soon">Shanghai</span>
+    <span class="city soon">Beijing</span>
+  </div>
+</nav>
+
+<!-- ===================== WHY SHENZHEN ===================== -->
+<section id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="stamp-no" aria-hidden="true">WHY</span>
+      <div><p class="eyebrow">Why bother</p><h2>Why you'd actually fly to Shenzhen</h2></div>
+    </div>
+    <p class="hqb-sub" style="max-width:58ch;">If you build, source, or sell physical things, this is the trip that pays for itself. Not because it's the cheapest place on earth anymore — it isn't — but because nowhere else puts the entire hardware stack within a single afternoon's reach.</p>
+    <div class="rgrid">
+      <div class="rcard">
+        <span class="rn">01</span>
+        <h4>The whole supply chain in one city</h4>
+        <p>Components, PCBs, casings, batteries, assembly, test, certification — all within a short drive of each other. Parts that take weeks to source elsewhere you find here in minutes. It's the one place with the complete stack in arm's reach.</p>
+      </div>
+      <div class="rcard">
+        <span class="rn">02</span>
+        <h4>Huaqiangbei</h4>
+        <p>The world's largest electronics market — floors on floors of chips, modules and parts, and the reference point for the entire global maker movement. It dwarfs Tokyo's Akihabara many times over. There is nothing else like it on the planet.</p>
+      </div>
+      <div class="rcard">
+        <span class="rn">03</span>
+        <h4>Shenzhen speed</h4>
+        <p>Density collapses time. You iterate in days, not months — turn a PCB overnight, walk a sample across the street for a tweak, prototype something real over a weekend. The loop from idea to working unit is faster here than anywhere.</p>
+      </div>
+      <div class="rcard">
+        <span class="rn">04</span>
+        <h4>Manufacturing at any scale</h4>
+        <p>50 units from a Huaqiangbei trading company, 500–10,000 from a real OEM in Bao'an, or 25,000-plus from a Tier-1 contract manufacturer in Longgang. You pick the volume; the ecosystem has a tier for it.</p>
+      </div>
+      <div class="rcard">
+        <span class="rn">05</span>
+        <h4>You're at the source</h4>
+        <p>Around 70% of the world's consumer drones and most of its desktop 3D printers are made here, and DJI, BYD and Huawei all grew up in this city. Whatever you're building, the people who already mastered it are next door.</p>
+      </div>
+      <div class="rcard">
+        <span class="rn">06</span>
+        <h4>Face-to-face beats twenty emails</h4>
+        <p>The single biggest reason to actually get on the plane: a problem that would take three weeks of back-and-forth over email gets solved in a ten-minute conversation across the factory table. Trust and tooling both move faster in person.</p>
+      </div>
+      <div class="rcard">
+        <span class="rn">07</span>
+        <h4>A real innovation engine</h4>
+        <p>Maker communities with real prototyping labs sit right inside the market — <a href="https://troublemakershenzhen.com" target="_blank" rel="noopener">TroubleMaker</a> runs a machining workshop, electronics lab and small assembly line in Huaqiangbei, and open-source hardware houses like <a href="https://www.seeedstudio.com" target="_blank" rel="noopener">Seeed</a> plug you straight into the supply chain. The old shanzhai copy culture has matured into a genuine engine for original products.</p>
+      </div>
+    </div>
+    <span class="note" style="margin-top:22px;"><b>Worth being honest about:</b> 2026's tariffs and the end of the de minimis loophole ate most of the pure price advantage. You don't come for the cheapest unit cost any more — you come for the ecosystem and the speed, which still can't be copied anywhere else.</span>
+  </div>
+</section>
+
+<!-- ===================== BEFORE YOU FLY ===================== -->
+<section class="checklist">
+  <div class="wrap">
+    <p class="eyebrow">The 60-second version</p>
+    <h2>Before you fly</h2>
+    <ul class="clist">
+      <li><span class="tick">✓</span><span class="ct"><b>Check your visa status.</b><span>Most travellers now get 30 days visa-free — no application, just show your passport. Confirm your passport is on the list (see §1).</span></span></li>
+      <li><span class="tick">✓</span><span class="ct"><b>Install &amp; verify Alipay and WeChat. Link a card. Test one payment.</b><span>Do this at home while you still have your normal SIM for the bank SMS code. Don't land and start from zero.</span></span></li>
+      <li><span class="tick">✓</span><span class="ct"><b>Sort your internet before you board.</b><span>Buy a roaming eSIM that routes outside China, or install a VPN now. The firewall blocks Google, WhatsApp, Instagram — and the VPN download sites too.</span></span></li>
+      <li><span class="tick">✓</span><span class="ct"><b>Book the first night in a foreigner-licensed hotel.</b><span>They handle your mandatory police registration at check-in. Have the address ready for immigration.</span></span></li>
+      <li><span class="tick">✓</span><span class="ct"><b>Carry a backup: a physical Visa/Mastercard + ~¥1,000 cash.</b><span>For the rare cash-only vendor and in case fraud controls block your first card.</span></span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== INDEX ===================== -->
+<section class="index">
+  <div class="wrap">
+    <nav class="toc" aria-label="Sections">
+      <a href="#visa"><span class="num">01</span><span class="nm">Visa &amp; entry</span></a>
+      <a href="#flights"><span class="num">02</span><span class="nm">Getting there</span></a>
+      <a href="#internet"><span class="num">03</span><span class="nm">Internet &amp; the firewall</span></a>
+      <a href="#apps"><span class="num">04</span><span class="nm">Apps to install</span></a>
+      <a href="#money"><span class="num">05</span><span class="nm">Money &amp; paying</span></a>
+      <a href="#around"><span class="num">06</span><span class="nm">Getting around</span></a>
+      <a href="#districts"><span class="num">MAP</span><span class="nm">Shenzhen, laid out</span></a>
+      <a href="#hotels"><span class="num">07</span><span class="nm">Hotels &amp; registration</span></a>
+      <a href="#basics"><span class="num">08</span><span class="nm">On-the-ground basics</span></a>
+      <a href="#food"><span class="num">09</span><span class="nm">Food, water &amp; eating</span></a>
+      <a href="#safe"><span class="num">10</span><span class="nm">Safe &amp; healthy</span></a>
+      <a href="#timing"><span class="num">11</span><span class="nm">When to go &amp; packing</span></a>
+      <a href="#arrival"><span class="num">12</span><span class="nm">First hour on the ground</span></a>
+      <a href="#leaving"><span class="num">13</span><span class="nm">Leaving China</span></a>
+      <a href="#etiquette"><span class="num">14</span><span class="nm">Business etiquette</span></a>
+      <a href="#culture"><span class="num">15</span><span class="nm">Culture quick-hits</span></a>
+      <a href="#dothings"><span class="num">16</span><span class="nm">What to do</span></a>
+    </nav>
+  </div>
+</section>
+
+<!-- ===================== 01 VISA ===================== -->
+<section id="visa">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="stamp-no" aria-hidden="true">01</span>
+      <div><p class="eyebrow">Visa &amp; entry</p><h2>Do I even need a visa?</h2></div>
+    </div>
+    <div class="qa">
+      <div class="qa-item">
+        <p class="q">Do I need a visa to visit Shenzhen?</p>
+        <div class="a">
+          <p>Probably not. China runs a <b>30-day unilateral visa-free</b> policy for ordinary passport holders from roughly 45+ countries, currently valid through <b>31 December 2026</b>. You just show up, show your passport, get stamped in, and can stay up to 30 days. No application, no paperwork, no fee.</p>
+          <p>The list includes the Netherlands, Germany, France, Italy, Spain, Belgium, Austria, and most of the EU, plus the UK (added Feb 2026), Canada, Australia, New Zealand, Japan, South Korea and more. Allowed purposes: tourism, business, visiting people, transit.</p>
+          <span class="note"><b>Always re-check before you book.</b> This policy is temporary and has been extended year by year. Verify your nationality on the Chinese embassy site for your country close to travel.</span>
+        </div>
+      </div>
+      <div class="qa-item">
+        <p class="q">My country isn't on the 30-day list. What about transit?</p>
+        <div class="a">
+          <p>China also has a <b>240-hour (10-day) visa-free transit</b> scheme for ~55 countries. You enter and leave through approved ports and must hold a confirmed onward ticket to a <b>third country or region</b> within 10 days. Guangdong — including Shenzhen, Guangzhou and Zhuhai — was added in November 2025.</p>
+          <p>Useful trick: Hong Kong and Macau can count as that "third region." So a route like <span class="mono">Home → Shenzhen → Macau</span> (or Hong Kong) qualifies, as long as your entry and exit points differ.</p>
+          <p>If neither policy covers you, apply for a tourist <span class="mono">L</span> visa at a Chinese consulate before you travel.</p>
+        </div>
+      </div>
+      <div class="qa-item">
+        <p class="q">What do I need at the border?</p>
+        <div class="a">
+          <ul>
+            <li>Passport valid 6+ months (the transit policy technically needs 3+, but use 6 as your rule).</li>
+            <li>Your hotel address for the arrival card.</li>
+            <li>A return or onward ticket — required for transit, sometimes asked for otherwise.</li>
+          </ul>
+          <p>You'll fill in a short arrival card and may use the fingerprint kiosks. It's quick.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 02 FLIGHTS ===================== -->
+<section id="flights" style="background:var(--card);">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="stamp-no" aria-hidden="true">02</span>
+      <div><p class="eyebrow">Getting there</p><h2>Fly into Shenzhen, or via Hong Kong?</h2></div>
+    </div>
+    <div class="qa">
+      <div class="qa-item">
+        <p class="q">SZX or HKG — which airport?</p>
+        <div class="a">
+          <p><b>If you have a direct international flight into Shenzhen Bao'an (<span class="mono">SZX</span>), take it.</b> It's the cleanest option: you land in the city, clear Chinese immigration once, and you're done.</p>
+          <p>But most origins don't have a direct SZX flight. In that case <b>Hong Kong (<span class="mono">HKG</span>) is usually the better move</b> — far more long-haul routes, often cheaper, and the cross-border hop into Shenzhen is easy. Guangzhou (<span class="mono">CAN</span>) is a solid third option with good international coverage.</p>
+        </div>
+      </div>
+      <div class="qa-item">
+        <p class="q">How do I get from Hong Kong to Shenzhen?</p>
+        <div class="a">
+          <ul>
+            <li><b>High-speed rail</b> from Hong Kong West Kowloon to Futian or Shenzhen North — about 15–25 minutes. (West Kowloon is also a 240-hour transit entry port.)</li>
+            <li><b>MTR + land crossing</b> at Futian/Lok Ma Chau, Lo Wu, or Huanggang. Huanggang runs 24 hours.</li>
+            <li><b>Ferry</b> from HK airport straight to Shekou — handy if you're not leaving the airport in HK.</li>
+          </ul>
+          <p>At every option you formally exit Hong Kong and enter mainland China, so your visa-free entry is processed at that crossing — bring your passport and don't lose it in your bag.</p>
+        </div>
+      </div>
+      <div class="qa-item">
+        <p class="q">Getting from SZX airport into the city?</p>
+        <div class="a">
+          <p>Metro <b>Line 11</b> runs from the airport into town. Or order a <b>Didi</b> from the app (see §4 / §6). Official taxi ranks are fine too; ignore anyone touting rides inside the terminal.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 03 INTERNET ===================== -->
+<section id="internet">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="stamp-no" aria-hidden="true">03</span>
+      <div><p class="eyebrow">Internet &amp; the firewall</p><h2>Will my phone actually work?</h2></div>
+    </div>
+    <div class="qa">
+      <div class="qa-item">
+        <p class="q">Do Google, WhatsApp, Instagram and Maps work in China?</p>
+        <div class="a">
+          <p>Not on a Chinese network by default. The Great Firewall blocks Google (incl. Gmail and Google Maps), WhatsApp, Instagram, Facebook, X, YouTube and most Western apps. You have two ways around it.</p>
+        </div>
+      </div>
+      <div class="qa-item">
+        <p class="q">Easiest fix: a roaming eSIM</p>
+        <div class="a">
+          <p>Buy a travel <b>eSIM</b> (Airalo, Holafly, Saily and similar) before you fly and install it. These route your data through a server <b>outside</b> mainland China, so Google, WhatsApp and maps just work — no VPN, no fiddling. For a short trip this is the simplest path by a mile.</p>
+          <span class="note"><b>Install before you land.</b> Set the eSIM up on home wifi; you usually just scan a QR code. Activate it when you arrive.</span>
+        </div>
+      </div>
+      <div class="qa-item">
+        <p class="q">Should I get a local SIM instead?</p>
+        <div class="a">
+          <p>Honestly, skip it. A local China Mobile/Unicom SIM looks cheaper, but it's a hassle out of all proportion to the saving. They're fiddly to buy (passport registration, often a shop visit), awkward to cancel, and the number quietly dies unless you keep topping it up with credit between visits — so it's never simply ready the next time you fly in. And its data still sits <b>inside</b> the firewall, so you'd need a VPN on top. A roaming eSIM sidesteps all of it.</p>
+          <p>The one thing a Chinese number unlocks is the flaky stuff like shared-bike verification — but for most visitors that isn't worth the ongoing admin. Metro and Didi cover you.</p>
+        </div>
+      </div>
+      <div class="qa-item">
+        <p class="q">Do I need a VPN?</p>
+        <div class="a">
+          <p>Only if you're on hotel wifi or a Chinese network (rather than a roaming eSIM) and want Western apps. <b>Install and test it before you fly</b> — VPN provider websites are themselves blocked inside China, so you can't download one after you land. Use a reputable paid VPN; free ones are unreliable here. For tourists this sits in a tolerated grey area in practice.</p>
+        </div>
+      </div>
+      <div class="qa-item">
+        <p class="q">Can't I just use hotel wifi?</p>
+        <div class="a">
+          <p>You can, but hotel wifi is behind the same firewall — Western sites are still blocked unless you're running a VPN. The eSIM is what saves you here.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 04 APPS ===================== -->
+<section id="apps" style="background:var(--card);">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="stamp-no" aria-hidden="true">04</span>
+      <div><p class="eyebrow">Apps to install</p><h2>What to download before you go</h2></div>
+    </div>
+    <div class="qa">
+      <div class="qa-item">
+        <p class="q">The essential set</p>
+        <div class="a">
+          <ul>
+            <li><b>Alipay (支付宝)</b> — your main payment app. The international version is built for visitors and bundles Didi, the metro QR, train/hotel booking and translation inside it. Set this up first.</li>
+            <li><b>WeChat (微信)</b> — messaging + payments + the "mini-programs" that run half the country. Some services exist only inside WeChat, so keep it as a backup payment method and to actually talk to people.</li>
+            <li><b>Trip.com</b> — flights, domestic trains and hotels, all in English. The cleanest way to book China rail and hotels.</li>
+            <li><b>Didi</b> — ride-hailing (China's Uber). You can also run it as a mini-program inside Alipay, which works well for foreigners.</li>
+            <li><b>Maps</b> — Apple Maps works reasonably. Google Maps is unreliable here. Locals use Amap (高德) or Baidu Maps; Amap has some English.</li>
+          </ul>
+          <span class="note"><b>Download from your home app store before you leave.</b> Some of these are awkward to find or set up once you're on a Chinese network.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 05 MONEY ===================== -->
+<section id="money">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="stamp-no" aria-hidden="true">05</span>
+      <div><p class="eyebrow">Money &amp; paying</p><h2>How do I actually pay for things?</h2></div>
+    </div>
+    <div class="qa">
+      <div class="qa-item">
+        <p class="q">Cash, card, or phone?</p>
+        <div class="a">
+          <p>China is mobile-first to a degree that surprises people. You scan a QR code with Alipay or WeChat for almost everything — restaurants, shops, taxis, street stalls, vending machines. Cash still works but you'll rarely need it. Carry maybe <b>¥500–1,000</b> as a backup.</p>
+        </div>
+      </div>
+      <div class="qa-item">
+        <p class="q">Can I use my foreign credit card?</p>
+        <div class="a">
+          <p>Yes — link a <b>Visa or Mastercard to Alipay and/or WeChat Pay</b> and verify with a passport scan in the app. <b>Do this at home and test a small payment</b> before you fly. Small everyday payments are smooth and often fee-free; larger amounts can carry a fee of around 3% and there are per-transaction and annual caps (these have been rising). Bring a second card from a different bank in case fraud controls block the first one.</p>
+        </div>
+      </div>
+      <div class="qa-item">
+        <p class="q">Where do I get cash if I need it?</p>
+        <div class="a">
+          <p>ATMs at the airport and at bank branches dispense RMB — bring a card enabled for foreign withdrawals. Direct card swipe (without the apps) is really only reliable at hotels, big malls and the airport.</p>
+        </div>
+      </div>
+      <div class="qa-item">
+        <p class="q">How much cash should I actually bring?</p>
+        <div class="a">
+          <p>Less than you'd think. If Alipay/WeChat are working, a week here barely touches cash. Bring or pull out <b>¥500–1,000</b> for the odd taxi, market stall, or the moment an app glitches, and top up from an ATM if you need more. Don't bring a brick of euros to change — mobile pay has made bureau-de-change queues mostly pointless.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 06 GETTING AROUND ===================== -->
+<section id="around" style="background:var(--card);">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="stamp-no" aria-hidden="true">06</span>
+      <div><p class="eyebrow">Getting around</p><h2>Getting around Shenzhen</h2></div>
+    </div>
+    <div class="qa">
+      <div class="qa-item">
+        <p class="q">The metro</p>
+        <div class="a">
+          <p>Excellent, cheap, and signed and announced in English. Don't bother with paper tickets — open Alipay or WeChat, pull up the <b>metro ride code (乘车码 / Shenzhen Tong)</b>, set it up once, then scan in and out at the gates. Same QR works on buses.</p>
+        </div>
+      </div>
+      <div class="qa-item">
+        <p class="q">Taxis and ride-hailing</p>
+        <div class="a">
+          <p>Use <b>Didi</b> (standalone app or inside Alipay/WeChat). You type the destination, so there's no language barrier, and you pay in-app — usually cheaper and less hassle than flagging a street taxi. Regular taxis take QR or cash.</p>
+        </div>
+      </div>
+      <div class="qa-item">
+        <p class="q">Bikes and short hops — the honest version</p>
+        <div class="a">
+          <p>The yellow/blue/green shared bikes (Meituan, HelloBike, Didi Qingju) blanket the city and cost about ¥1.5 a ride — but for foreigners they're the one genuinely unreliable part of getting around. Unlocking needs real-name verification, and that step often fails <b>without a mainland phone number</b>, even when your Alipay is verified and a foreign card is linked.</p>
+          <p>Your best shot is the <b>HelloBike mini-program inside Alipay</b>. The only sure fix is a mainland phone number — but a local SIM is more trouble than it's worth (see §3), so if a bike won't unlock, don't fight it; the metro and Didi have you covered. Park inside the painted zones when you do get one going.</p>
+        </div>
+      </div>
+      <div class="qa-item">
+        <p class="q">Can I pop over to Hong Kong for the day?</p>
+        <div class="a">
+          <p>Yes, and lots of people do. The fastest route is the high-speed train from Futian or Shenzhen North to Hong Kong West Kowloon — under half an hour. You can also walk across at Futian/Lok Ma Chau, Lo Wu, or 24-hour Huanggang.</p>
+          <p>Two things to remember: it's a <b>real border</b> — you exit mainland China and enter Hong Kong (and back), with full passport control each way, so carry your passport. And crossing <b>uses up an entry</b> — if you came in on the 240-hour transit scheme rather than 30-day visa-free, leaving to Hong Kong ends that transit stay. On 30-day visa-free you simply re-enter and your clock keeps running.</p>
+        </div>
+      </div>
+      <div class="qa-item">
+        <p class="q">Trains to other Chinese cities?</p>
+        <div class="a">
+          <p>China's high-speed rail is superb — Guangzhou is ~30–40 min, and you can reach most of the country from Shenzhen North. Book on <b>Trip.com</b> (English, takes foreign cards) and bring your passport: it's your ticket, you scan it at the gate. Arrive 30–40 min early; big stations are airport-sized.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DISTRICTS ===================== -->
+<section id="districts">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="stamp-no" aria-hidden="true">MAP</span>
+      <div><p class="eyebrow">The map</p><h2>Shenzhen, laid out</h2></div>
+    </div>
+    <p class="hqb-sub" style="max-width:60ch;">Shenzhen is big — around 18 million people across nine districts and a new area, all built in forty years. You won't see most of it. Here's what's where, and which bits actually matter to you.</p>
+
+    <div id="szmap" role="img" aria-label="Map of Shenzhen's districts, colour-coded by type"></div>
+    <div class="maplegend">
+      <span><i style="background:#d6402f"></i> Where you'll be</span>
+      <span><i style="background:#caa23a"></i> Factory belt</span>
+      <span><i style="background:#1f7a5e"></i> Sea &amp; escape</span>
+    </div>
+    <p class="mapnote">Tap a district for detail · Hong Kong sits just across the southern border</p>
+
+    <div class="band">
+      <p class="band-h">Where you'll actually be</p>
+      <div class="dgrid">
+        <div class="dcard">
+          <span class="dtag">CBD · your default base</span>
+          <h4>Futian <span class="dcn">福田</span></h4>
+          <p>The modern centre: government, finance, the stock exchange, the best hotels — and Huaqiangbei itself. Futian station is your high-speed-rail and Hong Kong border link. Most visitors base here.</p>
+        </div>
+        <div class="dcard">
+          <span class="dtag">The old downtown</span>
+          <h4>Luohu <span class="dcn">罗湖</span></h4>
+          <p>Shenzhen's original core, right at the Lo Wu land crossing to Hong Kong. Dongmen street market, cheaper hotels, an older and more local, grittier feel.</p>
+        </div>
+        <div class="dcard">
+          <span class="dtag">Tech coast</span>
+          <h4>Nanshan <span class="dcn">南山</span></h4>
+          <p>The tech heart — Tencent, DJI, the universities and Shenzhen Bay's seaside parks. Contains Shekou (the expat enclave with the Hong Kong ferry) and OCT (art lofts and theme parks).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="band">
+      <p class="band-h">The factory belt — why you're really here</p>
+      <div class="dgrid">
+        <div class="dcard fac">
+          <span class="dtag">Airport · making</span>
+          <h4>Bao'an <span class="dcn">宝安</span></h4>
+          <p>The west side: the airport (SZX) plus a dense advanced-manufacturing belt running up from Nanshan.</p>
+        </div>
+        <div class="dcard fac">
+          <span class="dtag">Foxconn · rail hub</span>
+          <h4>Longhua <span class="dcn">龙华</span></h4>
+          <p>Foxconn's mega-campus and the Shenzhen North HSR station. Industrial, more affordable, fast trains to Guangzhou and Hong Kong.</p>
+        </div>
+        <div class="dcard fac">
+          <span class="dtag">Factories · Hakka</span>
+          <h4>Longgang <span class="dcn">龙岗</span></h4>
+          <p>Sprawling northeast manufacturing with Huawei's Bantian base nearby, plus Hakka heritage and the Dafen painting village.</p>
+        </div>
+        <div class="dcard fac">
+          <span class="dtag">BYD · EVs</span>
+          <h4>Pingshan <span class="dcn">坪山</span></h4>
+          <p>The eastern EV frontier — BYD's home turf and newer industrial parks.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="band">
+      <p class="band-h">Sea, mountains &amp; escape</p>
+      <div class="dgrid">
+        <div class="dcard sea">
+          <span class="dtag">Port · beaches</span>
+          <h4>Yantian <span class="dcn">盐田</span></h4>
+          <p>The east coast: one of the world's busiest container ports, and the Dameisha / Xiaomeisha beaches.</p>
+        </div>
+        <div class="dcard sea">
+          <span class="dtag">Peninsula</span>
+          <h4>Dapeng <span class="dcn">大鹏</span></h4>
+          <p>The green peninsula southeast of the city — beaches, the old Dapeng Fortress, diving, the weekend-escape end of Shenzhen.</p>
+        </div>
+        <div class="dcard sea">
+          <span class="dtag">Science city</span>
+          <h4>Guangming <span class="dcn">光明</span></h4>
+          <p>The northwest frontier — a newer science-and-tech district built around big research parks and green space.</p>
+        </div>
+      </div>
+    </div>
+
+    <span class="note" style="margin-top:26px;"><b>One thing engineers get wrong:</b> the manufacturing sprawl doesn't stop at the city line. Huawei's newest R&D campus is over in neighbouring <b>Dongguan</b> (Songshan Lake), and plenty of "Shenzhen" factories are really in Dongguan or Huizhou — an hour-plus each way. Check where your supplier actually sits before you book a hotel.</span>
+  </div>
+</section>
+
+<!-- ===================== 07 HOTELS ===================== -->
+<section id="hotels">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="stamp-no" aria-hidden="true">07</span>
+      <div><p class="eyebrow">Hotels &amp; registration</p><h2>Where to stay — and the police registration</h2></div>
+    </div>
+
+    <div class="hqb">
+      <p class="hqb-lead">Huaqiangbei · the three I send people to</p>
+      <p class="hqb-sub">If you're here for the electronics markets, stay in Huaqiangbei itself — you'll save hours. Three I recommend, by budget and trip type. All take foreign guests and handle your police registration at check-in.</p>
+      <div class="hcards">
+
+        <div class="hcard budget">
+          <div class="hcard-top">
+            <span class="tier">Budget · travelling engineers</span>
+            <span class="price">≈ ¥90–160 / night</span>
+          </div>
+          <h3>Qiyou Youth Hostel</h3>
+          <p class="cn">栖游青年旅馆 · capsule hostel</p>
+          <p class="who">The cheap, clean, no-drama option for <b>engineers and traders on a tight budget</b>. Capsule pods and small rooms, free coffee and tea, a decent common area, and a short walk to the markets. You're here to work the floor, not to lounge.</p>
+          <div class="meta">
+            Address · <span>Flr 4, Blk B, Xinxin Bldg, 113 Zhenxing Rd, Futian</span><br />
+            Metro · <span>Huaqiang North (Lines 2/7), ~400 m</span><br />
+            Book · <span>Trip.com · pay by app/cash (no cards)</span>
+          </div>
+        </div>
+
+        <div class="hcard mid">
+          <div class="hcard-top">
+            <span class="tier">Mid-level · managers</span>
+            <span class="price">≈ ¥500–800 / night</span>
+          </div>
+          <h3>Huaqiang Plaza Hotel</h3>
+          <p class="cn">深圳华强广场酒店 · 4-star business</p>
+          <p class="who">For <b>mid-level managers</b> who want a proper business hotel without the five-star price. It sits on floors 23–36 directly above the Huaqiang North markets — take the lift down and you're on the floor. Big rooms, English-speaking desk, used to international buyers.</p>
+          <div class="meta">
+            Address · <span>1019 Huaqiang North Rd, Futian</span><br />
+            Metro · <span>Huaqiang North (Lines 1/2/3/7), steps away</span><br />
+            Rooms · <span>266, 45 m²+, high-floor city views</span>
+          </div>
+        </div>
+
+        <div class="hcard">
+          <div class="hcard-top">
+            <span class="tier">Business · senior / clients</span>
+            <span class="price">≈ ¥600–1,000 / night</span>
+          </div>
+          <h3>Shanghai Hotel</h3>
+          <p class="cn">深圳上海宾馆 · 4-star, a Shenzhen landmark</p>
+          <p class="who">Where I put <b>business people and anyone bringing clients</b>. One of Shenzhen's "top 10 historical buildings," directly opposite Huaqiang Road metro, with the retro Shanghai look, good breakfast, and staff who know how to handle a business trip.</p>
+          <div class="meta">
+            Address · <span>3032 Shennan Middle Rd, Futian</span><br />
+            Metro · <span>Opposite Huaqiang Road station (Line 1)</span><br />
+            Walk · <span>5 min to the markets · 5 min drive to Huanggang crossing</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="qa">
+      <div class="qa-item">
+        <p class="q">Do I really have to register with the police?</p>
+        <div class="a">
+          <p>Yes. Every foreigner must register their address with the local police within <b>24 hours</b> of arrival. A licensed hotel does this for you automatically when they scan your passport at check-in — you don't have to think about it. If you stay in a private flat or Airbnb you have to register yourself at the neighbourhood police station, so for a short trip a hotel is simply easier.</p>
+          <span class="note"><b>Not every hotel is licensed to take foreigners.</b> Some budget places will turn you away at the door. Book somewhere that explicitly accepts foreign guests.</span>
+        </div>
+      </div>
+      <div class="qa-item">
+        <p class="q">Where to book, and roughly what it costs</p>
+        <div class="a">
+          <p>Book on Trip.com or Booking.com; international chains are well represented. Rough Shenzhen nightly rates:</p>
+          <ul>
+            <li><b>Budget / 3-star:</b> ¥250–450</li>
+            <li><b>Comfortable 4-star:</b> ¥450–800</li>
+            <li><b>International 5-star:</b> ¥900–1,800+</li>
+          </ul>
+        </div>
+      </div>
+      <div class="qa-item">
+        <p class="q">Which area should I stay in?</p>
+        <div class="a">
+          <ul>
+            <li><b>Futian</b> — central CBD, on the metro, close to the Hong Kong rail/border. Good default.</li>
+            <li><b>Luohu</b> — by the Lo Wu HK crossing; near <b>Huaqiangbei</b>, the legendary electronics markets.</li>
+            <li><b>Nanshan</b> — the tech district (Shenzhen Bay, Shekou), more western dining, near the ferry.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 08 BASICS ===================== -->
+<section id="basics" style="background:var(--card);">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="stamp-no" aria-hidden="true">08</span>
+      <div><p class="eyebrow">On-the-ground basics</p><h2>The small stuff that trips people up</h2></div>
+    </div>
+    <div class="qa">
+      <div class="qa-item">
+        <p class="q">Quick hits</p>
+        <div class="a">
+          <ul>
+            <li><b>Power:</b> 220V. Sockets take Type A/I plugs; many also accept Type C (European). Bring a universal adapter.</li>
+            <li><b>Water:</b> don't drink the tap water — bottled or boiled.</li>
+            <li><b>Tipping:</b> not expected anywhere.</li>
+            <li><b>Language:</b> Mandarin (Cantonese too, near HK). English is limited outside hotels and tech circles — lean on in-app translation and Alipay's translate tool.</li>
+            <li><b>Emergencies:</b> <span class="mono">110</span> police · <span class="mono">120</span> ambulance · <span class="mono">119</span> fire.</li>
+            <li><b>Weather:</b> subtropical — hot, humid summers and mild winters. Typhoon season runs through summer and early autumn.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 09 FOOD ===================== -->
+<section id="food">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="stamp-no" aria-hidden="true">09</span>
+      <div><p class="eyebrow">Food, water &amp; eating</p><h2>Eating without reading the menu</h2></div>
+    </div>
+    <div class="qa">
+      <div class="qa-item">
+        <p class="q">Is the food and water safe?</p>
+        <div class="a">
+          <p>Food, broadly yes — China runs on eating out and the turnover at busy places is huge. Stick to spots that are full of locals and you'll be fine; a packed hotpot joint is safer than an empty one. <b>Don't drink the tap water</b> — use bottled or the boiled water every hotel and restaurant provides. Ice and salads in normal restaurants are fine; use a bit more judgement with raw street food if your stomach is sensitive.</p>
+        </div>
+      </div>
+      <div class="qa-item">
+        <p class="q">How do I order if I can't read Chinese?</p>
+        <div class="a">
+          <p>Three reliable moves:</p>
+          <ul>
+            <li>Point at pictures — most casual places have photo menus, or you point at what the next table is eating.</li>
+            <li>Use the <b>camera translate</b> in Google Translate (needs your eSIM/VPN) or the translate tool built into Alipay — aim it at the menu and read.</li>
+            <li>Many restaurants now have a <b>QR menu</b> you scan to order and pay in WeChat/Alipay, which you can run through translate.</li>
+          </ul>
+          <p>Worst case, type your dish into translate and show the screen. Nobody minds.</p>
+        </div>
+      </div>
+      <div class="qa-item">
+        <p class="q">I'm vegetarian / have allergies. Manageable?</p>
+        <div class="a">
+          <p>Manageable but be explicit. "Vegetarian" can still arrive with a meat-based broth, so say it plainly — a translate card reading <span class="mono">我吃素，不要肉、不要海鲜、不要肉汤</span> ("I'm vegetarian — no meat, no seafood, no meat broth") saves confusion. For serious allergies, carry a written card in Chinese; don't rely on a spoken word getting through.</p>
+        </div>
+      </div>
+      <div class="qa-item">
+        <p class="q">What should I actually eat in Shenzhen?</p>
+        <div class="a">
+          <p>Shenzhen is a migrant city, so you get the whole country in one place. You're in Cantonese territory, so <b>dim sum (yum cha)</b> and fresh seafood are the obvious wins. Beyond that: hotpot, Hunan and Sichuan heat, Chaoshan beef hotpot, Northeastern barbecue, and excellent cheap noodle and rice-bowl shops on every block. Eating well here costs very little.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 10 SAFE & HEALTHY ===================== -->
+<section id="safe" style="background:var(--card);">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="stamp-no" aria-hidden="true">10</span>
+      <div><p class="eyebrow">Safe &amp; healthy</p><h2>Staying safe and well</h2></div>
+    </div>
+    <div class="qa">
+      <div class="qa-item">
+        <p class="q">Is Shenzhen safe?</p>
+        <div class="a">
+          <p>Very. Violent crime against visitors is rare and it's normal to walk around late at night, alone, in most areas. Use the same street sense you'd use anywhere — watch your bag in crowded markets — but Shenzhen feels safer than most large Western cities. The bigger everyday risk is traffic: look both ways twice, including for e-bikes on the pavement.</p>
+        </div>
+      </div>
+      <div class="qa-item">
+        <p class="q">What if I get sick or need a pharmacy?</p>
+        <div class="a">
+          <p>Pharmacies (drugstores) are everywhere for minor stuff. For anything real, the main districts have <b>international clinics and VIP/foreigner wings at major hospitals</b> with English-speaking staff — your hotel can point you to the nearest. <b>Bring travel insurance</b> and any prescription meds you need in their original packaging, since exact brands can be hard to match locally.</p>
+        </div>
+      </div>
+      <div class="qa-item">
+        <p class="q">Air quality? Do I need a mask?</p>
+        <div class="a">
+          <p>Shenzhen is coastal and southern, so its air is usually among the better of China's big cities — most days are fine. You don't need to pack a respirator; just check an air-quality app and ease off outdoor exertion on the occasional hazy day.</p>
+        </div>
+      </div>
+      <div class="qa-item">
+        <p class="q">Jet lag and the time zone?</p>
+        <div class="a">
+          <p>All of China runs on one time zone, <span class="mono">UTC+8</span> — no internal changes to track. From Europe that's a 6–7 hour jump; from the US west coast, 15. Get morning daylight and push to a local bedtime on day one and you'll reset in a couple of days.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 11 WHEN TO GO ===================== -->
+<section id="timing">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="stamp-no" aria-hidden="true">11</span>
+      <div><p class="eyebrow">When to go &amp; packing</p><h2>Timing your trip — and what to bring</h2></div>
+    </div>
+    <div class="qa">
+      <div class="qa-item">
+        <p class="q">Best time of year to visit?</p>
+        <div class="a">
+          <p><b>Autumn (roughly October–December)</b> is the sweet spot: warm, dry, comfortable. Spring is pleasant but damp. <b>Summer is hot, very humid, and typhoon season</b> — survivable, but bring an umbrella and expect afternoon downpours. Winters are mild; you'll rarely need more than a light jacket.</p>
+        </div>
+      </div>
+      <div class="qa-item">
+        <p class="q">Any dates to avoid?</p>
+        <div class="a">
+          <p>Two big national holidays when the whole country travels at once and prices spike:</p>
+          <ul>
+            <li><b>Chinese New Year</b> — late January to mid-February (the date moves each year). Many shops, markets and factories shut for a week or more.</li>
+            <li><b>National Day "Golden Week"</b> — 1–7 October. Domestic tourism peaks; transport and hotels get mobbed.</li>
+          </ul>
+          <span class="note"><b>If your trip is for business:</b> avoid both. Factories and the Huaqiangbei markets effectively close around Chinese New Year, and getting trains or meetings during Golden Week is painful. Check the exact dates for your travel year before booking.</span>
+        </div>
+      </div>
+      <div class="qa-item">
+        <p class="q">What should I pack that I'd otherwise forget?</p>
+        <div class="a">
+          <ul>
+            <li>Your <b>eSIM or VPN, set up before you leave</b> (see §3) — the single most-forgotten thing.</li>
+            <li>A <b>universal plug adapter</b> (220V, Type A/I sockets).</li>
+            <li>A <b>second bank card</b> from a different bank, as payment backup.</li>
+            <li>Any <b>prescription meds</b> in original packaging.</li>
+            <li>An <b>umbrella / light rain layer</b> in the warmer months.</li>
+            <li>Your <b>passport</b> on you at all times — it's your ID, your train ticket, and your border pass.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 12 FIRST HOUR ===================== -->
+<section id="arrival" style="background:var(--card);">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="stamp-no" aria-hidden="true">12</span>
+      <div><p class="eyebrow">First hour on the ground</p><h2>What actually happens when you land</h2></div>
+    </div>
+    <p class="hqb-sub" style="max-width:54ch;">You've done the prep — here's the sequence the day you arrive at Shenzhen Bao'an (SZX). Lands you from the jet bridge to your hotel without a single stressful moment.</p>
+    <ol class="steps">
+      <li>
+        <b>In the arrival queue, switch your data on.</b>
+        <p>Activate your eSIM so Google Maps, Didi and translate work the second you clear immigration. Have your passport and hotel address out for the arrival card.</p>
+      </li>
+      <li>
+        <b>Clear immigration.</b>
+        <p>Follow the "Foreigners" channel, scan your passport and fingerprints at the kiosk, say where you're staying. On the 240-hour transit scheme, have your onward ticket ready to show. It's quick.</p>
+      </li>
+      <li>
+        <b>Walk through customs.</b>
+        <p>Grab your bag and take the green "nothing to declare" channel unless you're carrying commercial goods or large amounts of cash. That's it — you're officially in the country.</p>
+      </li>
+      <li>
+        <b>Confirm you're online, grab some cash.</b>
+        <p>Check your data actually works. If the eSIM is misbehaving, the airport wifi can get you online to sort it — skip the local-SIM counters, more hassle than they're worth. There's an ATM in arrivals for your <span class="mono">¥500–1,000</span> backup.</p>
+      </li>
+      <li>
+        <b>Order the ride.</b>
+        <p>Open Didi — or its mini-program inside Alipay/WeChat — set the hotel as destination, and walk to the signed ride-hail pickup. Or jump on Metro Line 11 into town. Show the driver the hotel name in Chinese if there's any doubt.</p>
+      </li>
+      <li>
+        <b>Check in.</b>
+        <p>Hand over your passport; the hotel scans it and files your police registration automatically. Nothing extra for you to do.</p>
+      </li>
+      <li>
+        <b>You're in.</b>
+        <p>Drop the bags, grab a coffee, head for the markets. The hard part was all the prep you already did.</p>
+      </li>
+    </ol>
+    <span class="note" style="margin-top:24px;"><b>Arriving overland from Hong Kong?</b> Same idea — passport control at the rail terminus or land crossing, then metro or Didi from the station. Switch your data on <b>before</b> you cross: the firewall kicks in the moment you're on the mainland side.</span>
+  </div>
+</section>
+
+<!-- ===================== 13 LEAVING ===================== -->
+<section id="leaving">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="stamp-no" aria-hidden="true">13</span>
+      <div><p class="eyebrow">Leaving China</p><h2>Getting out — customs and the tax refund</h2></div>
+    </div>
+    <div class="qa">
+      <div class="qa-item">
+        <p class="q">Can I take my electronics and gadgets out?</p>
+        <div class="a">
+          <p>Your own laptop, phone and a handful of things you bought for yourself — no problem, walk straight out. Customs cares about <b>commercial quantities</b>: if you're carrying a suitcase of the same item it can look like resale and you may be asked to declare it, so keep your receipts. Antiques and a few restricted categories need paperwork, and never carry a stranger's parcel through for them.</p>
+        </div>
+      </div>
+      <div class="qa-item">
+        <p class="q">How much cash can I carry out?</p>
+        <div class="a">
+          <p>Up to the equivalent of <b>USD 5,000 (or ¥20,000)</b> without declaring. Above that, declare it. Rarely an issue if you've been living on mobile pay.</p>
+        </div>
+      </div>
+      <div class="qa-item">
+        <p class="q">Can I claim the tax back on what I bought?</p>
+        <div class="a">
+          <p>Yes — China runs a <b>departure VAT refund for tourists</b>, worth around <b>11%</b> of the price minus a small service fee. Spend <b>¥200+ in a single participating store on the same day</b> and ask the cashier for the refund form. Look for the <span class="mono">离境退税 / Tax Free</span> signage.</p>
+          <p>Two ways to collect:</p>
+          <ul>
+            <li><b>Instant refund (即买即退)</b> — rolled out in 2025 and widely available in Shenzhen's big malls. You get the money back on the spot at the store.</li>
+            <li><b>At the airport</b> — process the form after check-in, before security; allow ~30 minutes and keep the goods unused with receipts.</li>
+          </ul>
+          <p>You qualify as a foreign visitor departing within 90 days of purchase. Worth it on bigger buys; for a ¥200 trinket the airport queue isn't.</p>
+          <span class="note"><b>Note:</b> this is the consumer VAT refund on retail shopping — not the export rebate on a commercial order. That's a separate process; handle it through your supplier or forwarder.</span>
+        </div>
+      </div>
+      <div class="qa-item">
+        <p class="q">Anything to know at the airport?</p>
+        <div class="a">
+          <p>SZX is large — check in early, more so if you're claiming a refund. Your passport is your ID and boarding identity again; scan it at the gates. Switch your eSIM/VPN expectations back to normal once you're airside and out of the country.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 14 ETIQUETTE ===================== -->
+<section id="etiquette" style="background:var(--card);">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="stamp-no" aria-hidden="true">14</span>
+      <div><p class="eyebrow">Business etiquette</p><h2>Not embarrassing yourself in a meeting</h2></div>
+    </div>
+    <div class="qa">
+      <div class="qa-item">
+        <p class="q">The meeting basics that actually matter</p>
+        <div class="a">
+          <ul>
+            <li><b>Business cards (名片):</b> give and receive with <b>two hands</b>, take a second to actually read the one you're handed, and don't stuff it in your back pocket. Bring plenty; a Chinese-language side earns goodwill.</li>
+            <li><b>Swap WeChat, not email:</b> scan each other's WeChat QR at the end. That's how the relationship runs day to day — email is just for formal documents.</li>
+            <li><b>Seniority:</b> let the host lead the seating and defer to the most senior person in the room. Small signs of respect carry a lot of weight.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="qa-item">
+        <p class="q">The business dinner</p>
+        <div class="a">
+          <p>The dinner is where the real relationship gets built, so accept the invitation. The host orders, dishes are shared, and trying a bit of everything is appreciated.</p>
+          <ul>
+            <li><b>Toasts:</b> <span class="mono">干杯</span> (gānbēi) means bottoms-up; you can toast with tea or a soft drink if you don't drink — just say so early and warmly.</li>
+            <li><b>Baijiu:</b> don't feel obliged to match it shot for shot. Saying <span class="mono">随意</span> (suíyì, "as you like") lets you sip instead.</li>
+            <li><b>The bill:</b> let the host pay. Offer once; don't wrestle them for it.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="qa-item">
+        <p class="q">Gifts, and the idea of "face"</p>
+        <div class="a">
+          <p>A small gift from your home country is a warm touch — offered and received with two hands. Don't be thrown if they decline once or twice politely before accepting; that's normal.</p>
+          <p>On <b>"face" (面子):</b> never correct or push back on someone hard in front of others. Handle any disagreement quietly and one-to-one. Patience and warmth get you much further here than bluntness.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 15 CULTURE ===================== -->
+<section id="culture">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="stamp-no" aria-hidden="true">15</span>
+      <div><p class="eyebrow">Culture quick-hits</p><h2>The little things nobody warns you about</h2></div>
+    </div>
+    <div class="qa">
+      <div class="qa-item">
+        <p class="q">Quick hits</p>
+        <div class="a">
+          <ul>
+            <li><b>Toilets:</b> public ones are often squat-style and frequently have no paper — carry tissues or wet wipes. Malls and hotels have western seated toilets.</li>
+            <li><b>Power banks:</b> you'll rarely run flat. Rent-a-power-bank stands (共享充电宝) sit in every mall, restaurant and metro station — scan, borrow, drop it at any other station. Cheap. (Mind your airline's limit when flying.)</li>
+            <li><b>Scams (rare, mostly near tourist spots):</b> politely brush off the over-friendly stranger with perfect English and a plan — the "tea house" and "art student" invites end in a huge bill. Use Didi rather than unmetered taxi touts, and ignore anyone steering you to a particular shop.</li>
+            <li><b>Queues &amp; space:</b> can be loose; hold your spot politely at counters.</li>
+            <li><b>Photos:</b> generally fine — just not military or government buildings.</li>
+            <li><b>Smoking:</b> still common indoors in some places despite the rules.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 16 WHAT TO DO ===================== -->
+<section id="dothings" style="background:var(--card);">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="stamp-no" aria-hidden="true">16</span>
+      <div><p class="eyebrow">What to do</p><h2>What's actually worth your time</h2></div>
+    </div>
+    <p class="hqb-sub" style="max-width:60ch;">Shenzhen's real draw is that you can <b>witness</b> things still hidden behind corporate gates elsewhere — just with a smartphone and a metro card. This list leans toward what a builder or curious traveller gets the most out of.</p>
+    <p class="credit">Curated from the on-the-ground field notes of Takasu Masakazu / Nico-Tech Shenzhen (<a href="https://medium.com/shenzhen-high-tour-by-makers" target="_blank" rel="noopener">Exploring Shenzhen 2026</a>), with our own additions and checks.</p>
+
+    <div class="band">
+      <p class="band-h">See the future running in the street</p>
+      <ul class="dolist">
+        <li>
+          <span class="doname">Ride — or just watch — a robotaxi</span><span class="dometa">Nanshan · Qianhai zones</span>
+          <p>Shenzhen has real driverless robotaxis citywide (Pony.ai) plus WeRide, bookable through their WeChat mini-programs (Pony.ai, "WeRide Go") or Apollo Go. <b>Honest catch:</b> as a visitor, the real-name verification often blocks you — the same wall as the shared bikes. WeRide is usually the most foreigner-friendly and has an English interface; a passport works in some zones. If you can't get verified, they're still worth watching operate. L4, geofenced, remotely supervised.</p>
+        </li>
+        <li>
+          <span class="doname">Watch drone delivery land</span><span class="dometa">Talent Park · Line 13</span>
+          <p>Meituan runs station-to-station delivery drones. Stand near a rooftop pickup cabinet (Talent Park is a good one) and watch couriers load them and the drones come and go. Not door-to-door yet — and that's the point: real operations, in the open.</p>
+        </li>
+        <li>
+          <span class="doname">DJI flagship store</span><span class="dometa">Shenzhen Bay Park · Line 9</span>
+          <p>The world's first DJI direct store, at Huanle Haian. Disassembled drones and early flight controllers on display — engineering transparency as the brand, the opposite of the cheap clones in Huaqiangbei.</p>
+        </li>
+        <li>
+          <span class="doname">Xiaomi auto flagship</span><span class="dometa">Houhai · Lines 2/11/13</span>
+          <p>Dominated not by phones but by an SU7 EV chassis cutaway: colour-coded steels, exposed crumple zones, big cast structures — a from-scratch platform, shown off deliberately.</p>
+        </li>
+        <li>
+          <span class="doname">Bambu Lab flagship</span><span class="dometa">Houhai</span>
+          <p>3D printing sold as a household appliance — the prints (toys, home goods) are front and centre, not the machines. A read on where desktop fabrication is heading.</p>
+        </li>
+        <li>
+          <span class="doname">INNO100 innovation store</span><span class="dometa">Shenzhen Bay Cultural Plaza · Houhai</span>
+          <p>Kickstarter-collaboration consumer hardware, desktop CNC, robotics — retail as ecosystem signal. The plaza around it (Design Society, China Resources tower observation deck) can fill a day.</p>
+        </li>
+        <li>
+          <span class="doname">Shenzhen Science &amp; Technology Museum</span><span class="dometa">Guangming · Line 6</span>
+          <p>New Zaha Hadid building focused on AI, robotics, semiconductors and aerospace, tied to real local deployment. Around ¥75, 2–4 hours; budget ~an hour each way from the centre. Best after you've ridden a robotaxi or watched the drones — the theory becomes tangible.</p>
+        </li>
+      </ul>
+    </div>
+
+    <div class="band">
+      <p class="band-h">The market layers — the hardware pilgrimage</p>
+      <ul class="dolist">
+        <li>
+          <span class="doname">Huaqiangbei</span><span class="dometa">Huaqiang Rd L1 · Huaqiangbei L2</span>
+          <p>The headline (see the Why section and the hotel picks above): the world's component bazaar and the consumer/iteration layer, all reachable by subway. Go for the floors, the repair stalls, and the chip-decap and freight-forwarding services hiding upstairs.</p>
+        </li>
+        <li>
+          <span class="doname">Shajing / Depu electronics city</span><span class="dometa">Shajing · Line 11 · Bao'an</span>
+          <p>The layer beneath Huaqiangbei: industrial motors, couplings, compressors, control units — the "world's factory" made physical, with the smell of machine oil to match. ~An hour out, mostly bulk buyers, but uniquely walk-in. For the committed.</p>
+        </li>
+      </ul>
+    </div>
+
+    <div class="band">
+      <p class="band-h">Old Shenzhen, before it's gone</p>
+      <ul class="dolist">
+        <li>
+          <span class="doname">Luohu &amp; Dongmen / Laojie</span><span class="dometa">Luohu L1 · Laojie L1/3</span>
+          <p>The original downtown by the Hong Kong border: HK-style cafés, tea and liquor wholesale, and copy-fashion streets where some stalls are turning into their own labels. Crowded and a bit chaotic — watch your bag.</p>
+        </li>
+        <li>
+          <span class="doname">Shuiwei</span><span class="dometa">Futian Kou'an · Line 4</span>
+          <p>A nightlife-and-food village by the Futian crossing — craft-beer bars popular with foreigners, hotpot, high-end dining. Livelier counterpoint to Luohu.</p>
+        </li>
+        <li>
+          <span class="doname">Dafen Oil Painting Village</span><span class="dometa">Dafen · Line 3 · Longgang</span>
+          <p>Thousands of painters packed into a few blocks; at its peak it turned out a huge share of the world's reproduction oil paintings, and now increasingly original work. One of the strangest, most telling places in the city.</p>
+        </li>
+      </ul>
+    </div>
+
+    <div class="band">
+      <p class="band-h">Design, culture &amp; downtime</p>
+      <ul class="dolist">
+        <li>
+          <span class="doname">Shenzhen Bay Cultural Plaza / Design Society</span><span class="dometa">Talent Park L13 · Sea World L2</span>
+          <p>New design museums plus a free materials library — real industrial-design culture, not decoration. Design Society (at Sea World) has hosted Mori Art Museum collaborations.</p>
+        </li>
+        <li>
+          <span class="doname">OCT-LOFT</span><span class="dometa">Qiaocheng · Lines 1/2</span>
+          <p>A converted-factory creative district: galleries, designer cafés, weekend markets, and the B10 live house. Where young Shenzhen actually hangs out.</p>
+        </li>
+        <li>
+          <span class="doname">Shekou / Sea World</span><span class="dometa">Sea World · Line 2</span>
+          <p>The waterfront expat quarter — Western bars and restaurants around the old docked cruise ship. The city's largest foreign community, handy if you want a break from full-immersion mode.</p>
+        </li>
+        <li>
+          <span class="doname">Shenzhen Book City (Central)</span><span class="dometa">Shaoniangong · Lines 3/4</span>
+          <p>One of the largest bookstores anywhere, and always busy. The sheer size of the engineering and hardware sections tells you something about the city.</p>
+        </li>
+      </ul>
+    </div>
+
+    <div class="band">
+      <p class="band-h">Understand how it happened</p>
+      <ul class="dolist">
+        <li>
+          <span class="doname">Shenzhen Museum</span><span class="dometa">Civic Center · Lines 2/4 · free</span>
+          <p>The Special Economic Zone and Reform-and-Opening-Up story — how a stretch of fishing villages on the border became this in forty years. Free, and you can lose a full day in it.</p>
+        </li>
+        <li>
+          <span class="doname">Nanshan Museum</span><span class="dometa">Taoyuan · Line 1</span>
+          <p>Smaller and more manageable, with more room given to the merchant class that actually built the city. The best counterweight to the official narrative.</p>
+        </li>
+      </ul>
+    </div>
+
+    <div class="band">
+      <p class="band-h">Or just pick your itinerary</p>
+      <div class="rgrid">
+        <div class="rcard">
+          <h4>Here for business / innovation</h4>
+          <p>Pick a theme first (robotics, smart home, supply chain). Day 1: an expo or the Science Museum for the overview. Day 2: ride and watch real deployment — robotaxi, drones, the software park. Day 3: Huaqiangbei plus the flagship stores; buy a couple of things and compare build, price and packaging.</p>
+        </div>
+        <div class="rcard">
+          <h4>Here to buy gadgets</h4>
+          <p>One day in the Houhai / Shenzhen Bay malls, the rest in Huaqiangbei. Install JD.com and ship same-day to your hotel; tell the front desk to expect deliveries. Swing by Book City for the tech-book floor.</p>
+        </div>
+        <div class="rcard">
+          <h4>Maker / hardware builder</h4>
+          <p>Order PCBs from <a href="https://www.seeedstudio.com" target="_blank" rel="noopener">Seeed</a> or Elecrow with in-person pickup, message Huaqiangbei vendors on WeChat for short-notice visits, and base yourself out of <a href="https://troublemakershenzhen.com" target="_blank" rel="noopener">TroubleMaker</a> for lab access and trusted introductions.</p>
+        </div>
+        <div class="rcard">
+          <h4>Here for the culture</h4>
+          <p>A day in Dafen, a day across the new museums (Science, Art, Design Society), and an evening in OCT-LOFT. Don't try to "complete" the city — pick a thread and pull it.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="wrap">
+    <div>
+      <span class="stampfoot">justgotochina.com · city file 01 / shenzhen</span><br />
+      A living guide. Rules on visas, payments and connectivity change — last checked June 2026.
+    </div>
+    <div class="stampfoot">More cities &amp; more questions soon</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  if (typeof L === 'undefined') return;
+  var el = document.getElementById('szmap');
+  if (!el) return;
+
+  var BANDS = {
+    base: '#d6402f',
+    fac:  '#caa23a',
+    sea:  '#1f7a5e'
+  };
+
+  // EN, 中文, band, approx [lat,lng], one-liner
+  var D = [
+    ['Futian',   '福田', 'base', [22.541, 114.055], 'CBD &amp; your default base'],
+    ['Luohu',    '罗湖', 'base', [22.557, 114.131], 'Old downtown, Lo Wu border'],
+    ['Nanshan',  '南山', 'base', [22.531, 113.930], 'Tech coast — Tencent, DJI, Shekou'],
+    ["Bao'an",   '宝安', 'fac',  [22.622, 113.862], 'Airport + advanced manufacturing'],
+    ['Longhua',  '龙华', 'fac',  [22.690, 114.030], 'Foxconn + Shenzhen North HSR'],
+    ['Longgang', '龙岗', 'fac',  [22.725, 114.252], 'Factories; Huawei Bantian nearby'],
+    ['Pingshan', '坪山', 'fac',  [22.690, 114.348], 'BYD &amp; the EV industry'],
+    ['Yantian',  '盐田', 'sea',  [22.560, 114.240], 'Port + Dameisha beaches'],
+    ['Dapeng',   '大鹏', 'sea',  [22.605, 114.480], 'Beaches &amp; the peninsula'],
+    ['Guangming','光明', 'sea',  [22.760, 113.930], 'Science-city frontier']
+  ];
+
+  var map = L.map('szmap', { scrollWheelZoom:false, zoomControl:true });
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom:17, attribution:'&copy; OpenStreetMap contributors'
+  }).addTo(map);
+
+  var markers = [];
+  D.forEach(function(d){
+    var m = L.circleMarker(d[3], {
+      radius:9, color:'#ffffff', weight:2, fillColor:BANDS[d[2]], fillOpacity:0.95
+    });
+    m.bindTooltip(d[0], { permanent:true, direction:'right', offset:[8,0], className:'szlabel' });
+    m.bindPopup('<b>'+d[0]+' '+d[1]+'</b><br>'+d[4]);
+    m.addTo(map);
+    markers.push(m);
+  });
+  map.fitBounds(L.featureGroup(markers).getBounds().pad(0.12));
+
+  // Enhancement: overlay real district boundaries if the open data source is reachable
+  var bandByCN = {};
+  D.forEach(function(d){ bandByCN[d[1]] = d[2]; });
+  fetch('https://geo.datav.aliyun.com/areas_v3/bound/440300_full.json')
+    .then(function(r){ return r.ok ? r.json() : Promise.reject(); })
+    .then(function(geo){
+      var layer = L.geoJSON(geo, {
+        style: function(f){
+          var nm = (f.properties && f.properties.name ? f.properties.name : '');
+          var band = null;
+          Object.keys(bandByCN).forEach(function(cn){ if (nm.indexOf(cn) === 0) band = bandByCN[cn]; });
+          var col = band ? BANDS[band] : '#9aa39d';
+          return { color:col, weight:1.4, fillColor:col, fillOpacity:0.16 };
+        }
+      }).addTo(map);
+      layer.bringToBack();
+      markers.forEach(function(m){ m.bringToFront(); });
+    })
+    .catch(function(){ /* fall back silently to the labelled markers */ });
+})();
+</script>
+
+</body>
+</html>

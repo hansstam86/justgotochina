@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>just go to china — Hong Kong</title>
+<meta name="description" content="The practical field guide to actually getting to Hong Kong: its own visa, no firewall, the Octopus card, and the fast train across to Shenzhen." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#15211d;
+    --ink-soft:#3a453f;
+    --paper:#f3f2ec;
+    --card:#fbfbf6;
+    --cinnabar:#d6402f;
+    --cinnabar-deep:#b5331f;
+    --jade:#1f7a5e;
+    --line:#ddd9cc;
+    --amber:#caa23a;
+    --disp:"Space Grotesk",sans-serif;
+    --body:"Hanken Grotesk",sans-serif;
+    --mono:"Space Mono",monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:17px;
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  .wrap{max-width:980px;margin:0 auto;padding:0 26px;}
+
+  /* ---------- masthead ---------- */
+  .masthead{background:var(--ink);color:var(--paper);position:relative;overflow:hidden;}
+  .masthead .wrap{padding-top:46px;padding-bottom:48px;}
+  .topline{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;
+    color:#8fa39a;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+    border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:14px;margin-bottom:34px;
+  }
+  .mast-grid{display:flex;align-items:center;gap:32px;flex-wrap:wrap;}
+  .mast-text{flex:1 1 380px;min-width:280px;}
+  h1{
+    font-family:var(--disp);font-weight:700;line-height:.98;letter-spacing:-.02em;
+    font-size:clamp(40px,8vw,76px);margin:0 0 18px;
+  }
+  h1 .lc{display:block;color:var(--paper);}
+  h1 .cn{display:block;color:var(--cinnabar);font-size:.42em;letter-spacing:.04em;margin-top:8px;font-weight:600;}
+  .thesis{font-size:clamp(17px,2.4vw,20px);color:#c9d2cb;max-width:30em;margin:0;}
+  .thesis b{color:var(--paper);font-weight:600;}
+
+  /* ---------- the seal / chop ---------- */
+  .seal-hold{flex:0 0 auto;}
+  .seal{
+    width:138px;height:138px;border-radius:50%;
+    border:3px solid var(--cinnabar);
+    display:grid;place-items:center;position:relative;
+    transform:rotate(-7deg);
+    box-shadow:inset 0 0 0 5px rgba(214,64,47,.16);
+  }
+  .seal::after{
+    content:"";position:absolute;inset:9px;border-radius:50%;
+    border:1px solid rgba(214,64,47,.5);
+  }
+  .seal .ch{font-family:var(--disp);font-weight:700;color:var(--cinnabar);font-size:60px;line-height:1;}
+  .seal .ring{
+    position:absolute;bottom:15px;font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;
+    color:var(--cinnabar);text-transform:uppercase;
+  }
+  @keyframes stampin{
+    0%{opacity:0;transform:rotate(-7deg) scale(1.55);}
+    60%{opacity:1;transform:rotate(-7deg) scale(.94);}
+    100%{opacity:1;transform:rotate(-7deg) scale(1);}
+  }
+  .seal{animation:stampin .5s cubic-bezier(.2,.8,.2,1) both;}
+
+  /* ---------- city select ---------- */
+  .cities{border-bottom:1px solid var(--line);background:var(--card);}
+  .cities .wrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px;}
+  .cities .lab{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);margin-right:6px;}
+  .city{
+    font-family:var(--disp);font-weight:600;font-size:14px;letter-spacing:.01em;
+    padding:5px 13px;border:1px solid var(--line);border-radius:2px;background:transparent;color:var(--ink-soft);
+  }
+  .city.on{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+  .city.soon{opacity:.5;}
+  .city.soon::after{content:" · soon";font-family:var(--mono);font-size:9px;letter-spacing:.1em;}
+  a.city{text-decoration:none;transition:border-color .15s ease,color .15s ease;}
+  a.city:hover{border-color:var(--ink-soft);color:var(--ink);}
+
+  /* ---------- checklist ---------- */
+  section{padding:54px 0;}
+  .checklist{background:var(--ink);color:var(--paper);}
+  .checklist h2{color:var(--paper);}
+  .checklist .eyebrow{color:#8fa39a;}
+  .clist{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:2px;}
+  .clist li{
+    display:flex;gap:16px;align-items:flex-start;padding:16px 0;
+    border-top:1px solid rgba(255,255,255,.13);
+  }
+  .clist li:last-child{border-bottom:1px solid rgba(255,255,255,.13);}
+  .clist .tick{
+    flex:0 0 auto;width:26px;height:26px;border:1.5px solid var(--jade);border-radius:50%;
+    display:grid;place-items:center;color:var(--jade);font-size:14px;margin-top:1px;
+  }
+  .clist .ct{flex:1;}
+  .clist .ct b{font-family:var(--disp);font-weight:600;display:block;color:var(--paper);}
+  .clist .ct span{color:#c2ccc5;font-size:15.5px;}
+  .clist .ct a{color:var(--paper);border-bottom:1px solid rgba(255,255,255,.4);text-decoration:none;}
+
+  /* ---------- index / TOC ---------- */
+  .index .wrap{padding-top:0;}
+  .toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:var(--card);}
+  .toc a{
+    text-decoration:none;display:flex;gap:14px;align-items:baseline;padding:18px 20px;
+    border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+    transition:background .15s ease;
+  }
+  .toc a:hover{background:var(--paper);}
+  .toc .num{font-family:var(--mono);font-size:12px;color:var(--cinnabar-deep);font-weight:700;}
+  .toc .nm{font-family:var(--disp);font-weight:600;font-size:16px;}
+
+  /* ---------- section headers ---------- */
+  .eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--cinnabar-deep);margin:0 0 10px;}
+  h2{font-family:var(--disp);font-weight:700;letter-spacing:-.015em;font-size:clamp(26px,4.4vw,38px);line-height:1.04;margin:0;}
+  .sec-head{display:flex;gap:20px;align-items:flex-start;margin-bottom:30px;}
+  .stamp-no{
+    flex:0 0 auto;font-family:var(--mono);font-weight:700;font-size:15px;color:var(--cinnabar-deep);
+    border:1.5px solid var(--cinnabar);border-radius:3px;padding:7px 10px;transform:rotate(-4deg);
+    line-height:1;margin-top:6px;
+  }
+
+  /* ---------- Q & A ---------- */
+  .qa{border-top:1px solid var(--line);}
+  .qa-item{border-bottom:1px solid var(--line);padding:24px 0;}
+  .q{font-family:var(--disp);font-weight:600;font-size:19px;line-height:1.28;margin:0 0 10px;letter-spacing:-.005em;}
+  .a{margin:0;color:var(--ink-soft);}
+  .a p{margin:0 0 12px;}
+  .a p:last-child{margin-bottom:0;}
+  .a b,.a strong{color:var(--ink);font-weight:600;}
+  .a ul{margin:8px 0 0;padding-left:0;list-style:none;}
+  .a li{padding:6px 0 6px 22px;position:relative;}
+  .a li::before{content:"›";position:absolute;left:2px;color:var(--cinnabar);font-weight:700;}
+  .a a{color:var(--cinnabar-deep);text-decoration:none;border-bottom:1px solid rgba(181,51,31,.4);}
+  .mono{font-family:var(--mono);font-size:.86em;background:rgba(21,33,29,.06);padding:1px 6px;border-radius:3px;color:var(--ink);}
+  .note{display:block;margin-top:12px;padding:12px 16px;border-left:3px solid var(--amber);background:rgba(202,162,58,.09);font-size:15px;color:var(--ink-soft);border-radius:0 3px 3px 0;}
+  .note b{color:var(--ink);}
+  .note a{color:var(--cinnabar-deep);}
+  .hqb-sub{margin:0 0 22px;color:var(--ink-soft);font-size:15.5px;}
+
+  /* ---------- what to do ---------- */
+  .band{margin-top:8px;}
+  .band-h{font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--cinnabar-deep);margin:0 0 6px;display:flex;align-items:center;gap:14px;}
+  .band-h::after{content:"";flex:1;height:1px;background:var(--line);}
+  .dolist{list-style:none;margin:4px 0 0;padding:0;}
+  .dolist li{padding:15px 0;border-top:1px solid var(--line);}
+  .dolist li:first-child{border-top:none;padding-top:2px;}
+  .dolist .doname{font-family:var(--disp);font-weight:600;font-size:16.5px;color:var(--ink);}
+  .dolist .dometa{font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--cinnabar-deep);margin-left:10px;}
+  .dolist p{margin:5px 0 0;color:var(--ink-soft);font-size:14.5px;line-height:1.52;}
+  .dolist p b{color:var(--ink);font-weight:600;}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--ink);color:#c2ccc5;padding:40px 0;font-size:14px;}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:18px;align-items:center;}
+  footer a{color:var(--paper);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3);}
+  footer .stampfoot{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8fa39a;}
+
+  :focus-visible{outline:3px solid var(--amber);outline-offset:2px;}
+
+  @media (max-width:620px){
+    body{font-size:16px;}
+    .wrap{padding:0 18px;}
+    .sec-head{gap:14px;}
+    .toc a{padding:15px 16px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .seal{animation:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== MASTHEAD ===================== -->
+<header class="masthead">
+  <div class="wrap">
+    <div class="topline">
+      <span>justgotochina.com</span>
+      <span>Field guide · entry &amp; logistics</span>
+      <span>City file 02 / Hong Kong 香港</span>
+    </div>
+    <div class="mast-grid">
+      <div class="mast-text">
+        <h1>
+          <span class="lc">just go</span>
+          <span class="lc">to china</span>
+          <span class="cn">香港 · 入境指南</span>
+        </h1>
+        <p class="thesis">The easy door. <b>How Hong Kong really works</b> — its own visa, no firewall, the Octopus card, and the fast train across to Shenzhen. The soft landing before the mainland.</p>
+      </div>
+      <div class="seal-hold">
+        <div class="seal" aria-hidden="true">
+          <span class="ch">港</span>
+          <span class="ring">Hong Kong · 入境</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== CITY SELECT ===================== -->
+<nav class="cities" aria-label="City">
+  <div class="wrap">
+    <span class="lab">City file</span>
+    <a class="city" href="index.html">Shenzhen 深圳</a>
+    <span class="city on">Hong Kong 香港</span>
+    <span class="city soon">Guangzhou</span>
+    <span class="city soon">Shanghai</span>
+    <span class="city soon">Beijing</span>
+  </div>
+</nav>
+
+<!-- ===================== BEFORE YOU GO ===================== -->
+<section class="checklist">
+  <div class="wrap">
+    <p class="eyebrow">The 60-second version</p>
+    <h2>Before you go</h2>
+    <ul class="clist">
+      <li><span class="tick">✓</span><span class="ct"><b>You almost certainly don't need a visa.</b><span>Most Western passports get 90 days visa-free (the UK gets 180). Hong Kong has its own rules, separate from mainland China — a Chinese visa doesn't cover it.</span></span></li>
+      <li><span class="tick">✓</span><span class="ct"><b>Your phone just works.</b><span>Hong Kong sits outside the Great Firewall — Google, WhatsApp, Instagram, all of it, no VPN needed. A travel eSIM or roaming is plenty.</span></span></li>
+      <li><span class="tick">✓</span><span class="ct"><b>Get an Octopus card.</b><span>The tap-to-pay card that runs the city — MTR, buses, trams, the Star Ferry, 7-Eleven, shops. Buy one at the airport or add it to your phone.</span></span></li>
+      <li><span class="tick">✓</span><span class="ct"><b>Your normal cards work here.</b><span>Tap a contactless Visa/Mastercard almost anywhere; carry some Hong Kong dollars for taxis and small shops. No mobile-pay-only headache like the mainland.</span></span></li>
+      <li><span class="tick">✓</span><span class="ct"><b>Going on to Shenzhen?</b><span>That's a separate border with the mainland's own rules and the firewall. See the <a href="index.html">Shenzhen file</a>.</span></span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== INDEX ===================== -->
+<section class="index">
+  <div class="wrap">
+    <nav class="toc" aria-label="Sections">
+      <a href="#visa"><span class="num">01</span><span class="nm">Visa &amp; entry</span></a>
+      <a href="#getting"><span class="num">02</span><span class="nm">Getting there</span></a>
+      <a href="#internet"><span class="num">03</span><span class="nm">It just works</span></a>
+      <a href="#money"><span class="num">04</span><span class="nm">Money &amp; Octopus</span></a>
+      <a href="#around"><span class="num">05</span><span class="nm">Getting around</span></a>
+      <a href="#hotels"><span class="num">06</span><span class="nm">Where to stay</span></a>
+      <a href="#basics"><span class="num">07</span><span class="nm">On-the-ground basics</span></a>
+      <a href="#mainland"><span class="num">08</span><span class="nm">Over to the mainland</span></a>
+      <a href="#dothings"><span class="num">09</span><span class="nm">What to do</span></a>
+    </nav>
+  </div>
+</section>
+
+<!-- ===================== 01 VISA ===================== -->
+<section id="visa">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="stamp-no" aria-hidden="true">01</span>
+      <div><p class="eyebrow">Visa &amp; entry</p><h2>Hong Kong has its own front door</h2></div>
+    </div>
+    <div class="qa">
+      <div class="qa-item">
+        <p class="q">Do I need a visa for Hong Kong?</p>
+        <div class="a">
+          <p>Almost certainly not. Hong Kong runs its <b>own visa system</b>, completely separate from mainland China — a Chinese visa doesn't cover Hong Kong, and Hong Kong entry doesn't get you into the mainland. Around 170 nationalities enter visa-free, for stays of 7 to 180 days depending on passport.</p>
+          <p>Rough guide: the <b>Netherlands and most of the EU, the US, Canada, Australia, New Zealand, Japan, Korea and Singapore get 90 days</b>; the <b>UK gets 180</b>. Business meetings, conferences and trade visits are all fine on ordinary visitor entry.</p>
+          <span class="note"><b>Always re-check your nationality</b> on the Hong Kong Immigration site close to travel — durations vary and a handful of passports do need a visa in advance.</span>
+        </div>
+      </div>
+      <div class="qa-item">
+        <p class="q">What happens at immigration?</p>
+        <div class="a">
+          <p>Quick and painless. Hong Kong stopped stamping passports years ago — you'll be handed a small <b>landing slip</b> showing your permitted stay, so keep it somewhere safe. Have a passport valid a few months beyond your trip and, if asked, an onward or return ticket.</p>
+        </div>
+      </div>
+      <div class="qa-item">
+        <p class="q">I'm doing Hong Kong AND the mainland</p>
+        <div class="a">
+          <p>Treat them as two separate countries for entry purposes. Being admitted to Hong Kong does <b>not</b> admit you to the mainland — crossing to Shenzhen is a full border with its own rules (the mainland's 30-day visa-free scheme or a Chinese visa). See section 08, and the <a href="index.html">Shenzhen file</a> for the mainland side.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 02 GETTING THERE ===================== -->
+<section id="getting" style="background:var(--card);">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="stamp-no" aria-hidden="true">02</span>
+      <div><p class="eyebrow">Getting there</p><h2>Landing in Hong Kong</h2></div>
+    </div>
+    <div class="qa">
+      <div class="qa-item">
+        <p class="q">The airport</p>
+        <div class="a">
+          <p>Hong Kong International (<span class="mono">HKG</span>, Chek Lap Kok) is one of the best-connected airports on earth — direct long-haul from almost everywhere, which is often the reason to route through Hong Kong for the whole region.</p>
+        </div>
+      </div>
+      <div class="qa-item">
+        <p class="q">Airport to the city</p>
+        <div class="a">
+          <ul>
+            <li><b>Airport Express</b> train to Hong Kong Station (Central) in about 24 minutes, or Kowloon — fastest, with free shuttle buses onward to many hotels.</li>
+            <li><b>Cityflyer "A" buses</b> — cheaper, more stops, good if your hotel is on the route.</li>
+            <li><b>Taxi</b> to Central is roughly HK$300+. All of these take Octopus.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="qa-item">
+        <p class="q">Arriving overland from the mainland?</p>
+        <div class="a">
+          <p>Easy and common. High-speed rail runs into <b>West Kowloon</b> (from Futian or Shenzhen North in 15–25 minutes), or take the MTR East Rail Line to the Lo Wu / Lok Ma Chau crossings, or a ferry. Full immigration each way (see section 08).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 03 INTERNET ===================== -->
+<section id="internet">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="stamp-no" aria-hidden="true">03</span>
+      <div><p class="eyebrow">It just works</p><h2>No firewall, no fuss</h2></div>
+    </div>
+    <div class="qa">
+      <div class="qa-item">
+        <p class="q">Will Google, WhatsApp and Instagram work?</p>
+        <div class="a">
+          <p>Yes — normally. This is the big difference from across the border: <b>Hong Kong is outside the Great Firewall</b>. Google, Gmail, Maps, WhatsApp, Instagram, X — all of it works with no VPN and no special routing. Your apps behave exactly as they do at home.</p>
+        </div>
+      </div>
+      <div class="qa-item">
+        <p class="q">SIM or eSIM?</p>
+        <div class="a">
+          <p>Whatever's easiest — a travel eSIM, a local prepaid SIM, or your normal roaming. There's no firewall to engineer around, so the careful "route-outside-China" eSIM logic you need for the mainland simply doesn't apply here. Local SIMs are cheap and sold everywhere.</p>
+          <span class="note"><b>One caveat:</b> a small number of specific sites have been blocked since 2020, but everyday apps and Western services work fine for visitors. And the moment you cross into the mainland, the firewall is back — sort that out before you go (see the <a href="index.html">Shenzhen file</a>).</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 04 MONEY ===================== -->
+<section id="money" style="background:var(--card);">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="stamp-no" aria-hidden="true">04</span>
+      <div><p class="eyebrow">Money &amp; Octopus</p><h2>How you pay for things</h2></div>
+    </div>
+    <div class="qa">
+      <div class="qa-item">
+        <p class="q">What do I actually pay with?</p>
+        <div class="a">
+          <p>Three easy options, all widely accepted: the <b>Octopus card</b>, a <b>contactless Visa/Mastercard</b> (just tap), and <b>cash</b> in Hong Kong dollars. Apple/Google Pay and the HK versions of Alipay and WeChat Pay work in plenty of places too. Crucially, Hong Kong is <b>not</b> mobile-pay-only like the mainland — your normal cards work straight off the plane.</p>
+        </div>
+      </div>
+      <div class="qa-item">
+        <p class="q">Should I get an Octopus card?</p>
+        <div class="a">
+          <p>Yes, if you're staying more than a day. It's the stored-value card almost every local uses — tap it onto the MTR, buses, trams, the Star Ferry and the Peak Tram, and pay at 7-Eleven, convenience stores and many eateries.</p>
+          <ul>
+            <li><b>Tourist Octopus</b> — about HK$39, comes with stored value, non-refundable (keep it as a souvenir).</li>
+            <li><b>Standard card</b> — HK$150, including a HK$100 refundable deposit plus HK$50 of value.</li>
+            <li><b>Mobile Octopus</b> — add it to your phone (Apple Pay / Samsung / Android) and top up in-app.</li>
+          </ul>
+          <p>Reload at any MTR station or 7-Eleven. Buy one the moment you land.</p>
+        </div>
+      </div>
+      <div class="qa-item">
+        <p class="q">Cash and ATMs</p>
+        <div class="a">
+          <p>Carry some HK dollars for taxis (many are still cash-only) and small shops. ATMs are everywhere. The Hong Kong dollar is pegged at roughly <span class="mono">7.8 to the US dollar</span>, so the rate barely moves.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 05 GETTING AROUND ===================== -->
+<section id="around">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="stamp-no" aria-hidden="true">05</span>
+      <div><p class="eyebrow">Getting around</p><h2>Getting around Hong Kong</h2></div>
+    </div>
+    <div class="qa">
+      <div class="qa-item">
+        <p class="q">The MTR</p>
+        <div class="a">
+          <p>World-class, cheap and entirely signed in English. Tap your Octopus or a contactless card in and out at the gates. It reaches almost everywhere you'll want to go, fast.</p>
+        </div>
+      </div>
+      <div class="qa-item">
+        <p class="q">The classics worth riding</p>
+        <div class="a">
+          <ul>
+            <li><b>Star Ferry</b> across Victoria Harbour — a few dollars and the best skyline view in the city, especially at dusk.</li>
+            <li><b>The trams</b> ("ding dings") trundling along Hong Kong Island — slow, cheap, and a great way to see street life.</li>
+            <li><b>The Peak Tram</b> up to Victoria Peak. All three take Octopus.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="qa-item">
+        <p class="q">Taxis and buses</p>
+        <div class="a">
+          <p>Taxis are colour-coded by area — <b>red</b> for urban Hong Kong Island and Kowloon, <b>green</b> for the New Territories, <b>blue</b> for Lantau. Metered and reasonable; many are cash-only, some take Octopus or QR, and tunnels add tolls. Buses and minibuses take Octopus everywhere; the double-deckers are a scenic way to travel.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 06 HOTELS ===================== -->
+<section id="hotels" style="background:var(--card);">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="stamp-no" aria-hidden="true">06</span>
+      <div><p class="eyebrow">Where to stay</p><h2>Where to base yourself</h2></div>
+    </div>
+    <div class="qa">
+      <div class="qa-item">
+        <p class="q">Which area?</p>
+        <div class="a">
+          <ul>
+            <li><b>Central / Sheung Wan</b> (HK Island) — business, fine dining, upscale, in the thick of it.</li>
+            <li><b>Tsim Sha Tsui (TST)</b> (Kowloon) — harbourfront, shopping, museums, strong value for the location, and the side you photograph the skyline from.</li>
+            <li><b>Causeway Bay / Wan Chai</b> — shopping and nightlife, busy, very well connected.</li>
+            <li><b>Mong Kok</b> — markets, budget hotels, intensely local.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="qa-item">
+        <p class="q">What it costs — and a warning about size</p>
+        <div class="a">
+          <p>Hong Kong hotels are expensive and <b>small</b> — manage your expectations on room size. Rough nightly rates:</p>
+          <ul>
+            <li><b>Budget / 3-star:</b> HK$600–1,000</li>
+            <li><b>Comfortable 4-star:</b> HK$1,200–2,200</li>
+            <li><b>5-star:</b> HK$2,500+</li>
+          </ul>
+          <p>Book on Trip.com, Booking or Agoda. No mainland-style police registration — the hotel just checks you in.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 07 BASICS ===================== -->
+<section id="basics">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="stamp-no" aria-hidden="true">07</span>
+      <div><p class="eyebrow">On-the-ground basics</p><h2>The small stuff (and how it differs from the mainland)</h2></div>
+    </div>
+    <div class="qa">
+      <div class="qa-item">
+        <p class="q">Quick hits</p>
+        <div class="a">
+          <ul>
+            <li><b>Plugs:</b> UK-style <b>Type G</b> three-pin, 220V — different from the mainland, so bring a UK adapter.</li>
+            <li><b>Language:</b> Cantonese and English are both official, and English is very widely spoken — far more than across the border.</li>
+            <li><b>Money:</b> Hong Kong dollars (pegged around 7.8 to the US dollar).</li>
+            <li><b>Tipping:</b> not expected; many restaurants already add a 10% service charge.</li>
+            <li><b>Tap water:</b> meets safety standards and is considered drinkable, though plenty of people still filter or boil out of habit.</li>
+            <li><b>Emergencies:</b> <span class="mono">999</span> (not the mainland's 110/120/119).</li>
+            <li><b>Weather:</b> subtropical — hot, humid summers with a typhoon season. Watch for a <span class="mono">T8</span> signal, which shuts the whole city down; winters are mild.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 08 OVER TO THE MAINLAND ===================== -->
+<section id="mainland" style="background:var(--card);">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="stamp-no" aria-hidden="true">08</span>
+      <div><p class="eyebrow">Over to the mainland</p><h2>Crossing into Shenzhen &amp; China</h2></div>
+    </div>
+    <div class="qa">
+      <div class="qa-item">
+        <p class="q">How do I get across?</p>
+        <div class="a">
+          <ul>
+            <li><b>High-speed rail</b> from West Kowloon to Futian or Shenzhen North — 15–25 minutes.</li>
+            <li><b>MTR East Rail Line</b> to the Lo Wu or Lok Ma Chau land crossings.</li>
+            <li><b>Ferry</b>, or a 24-hour land crossing at Huanggang.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="qa-item">
+        <p class="q">The catch every first-timer misses</p>
+        <div class="a">
+          <p>It's a <b>real border</b>. Leaving Hong Kong and entering the mainland is full immigration both ways, and the mainland has its <b>own entry rules</b> — you'll use the 30-day visa-free scheme or a Chinese visa, not your Hong Kong entry. And the instant you're on the mainland side, the Great Firewall is back on.</p>
+          <span class="note">Everything you need for the Shenzhen side — visa, the firewall workaround, payments, the markets, where to stay — is in the <a href="index.html"><b>Shenzhen file</b></a>.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 09 WHAT TO DO ===================== -->
+<section id="dothings">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="stamp-no" aria-hidden="true">09</span>
+      <div><p class="eyebrow">What to do</p><h2>If you've got a day or two</h2></div>
+    </div>
+    <p class="hqb-sub" style="max-width:58ch;">Hong Kong packs an enormous amount into a small, vertical, walkable space. A quick hit list, light on the obvious.</p>
+    <div class="band">
+      <ul class="dolist">
+        <li>
+          <span class="doname">Victoria Peak</span><span class="dometa">Peak Tram from Central</span>
+          <p>The classic view over the harbour and the skyline. Go up near dusk to catch both daylight and the lights coming on; the Peak Tram itself is half the fun.</p>
+        </li>
+        <li>
+          <span class="doname">Star Ferry at dusk</span><span class="dometa">TST ↔ Central</span>
+          <p>The cheapest great experience in the city — a few dollars across the harbour with a front-row skyline seat. Pair it with the waterfront promenade and the evening light show.</p>
+        </li>
+        <li>
+          <span class="doname">Yum cha / dim sum</span><span class="dometa">everywhere</span>
+          <p>Non-negotiable. A morning or midday spread of dumplings and tea, from old-school trolley halls to modern rooms. The single most Hong Kong thing you can do.</p>
+        </li>
+        <li>
+          <span class="doname">The markets</span><span class="dometa">Mong Kok · Temple St</span>
+          <p>Temple Street night market, the Mong Kok street markets, neon and street food. Loud, dense, photogenic, and the older texture of the city before the malls.</p>
+        </li>
+        <li>
+          <span class="doname">Sheung Wan &amp; Central backstreets</span><span class="dometa">HK Island</span>
+          <p>Galleries, Man Mo Temple, Tai Kwun (the restored police compound), the Mid-Levels escalators, and the best concentration of cafés and small bars in the city.</p>
+        </li>
+        <li>
+          <span class="doname">The harbour museums</span><span class="dometa">West Kowloon · TST</span>
+          <p>M+ (contemporary visual culture) and the Hong Kong Palace Museum at West Kowloon, plus the Space and History museums in TST. Strong on a hot or rainy afternoon.</p>
+        </li>
+        <li>
+          <span class="doname">Escape the density</span><span class="dometa">islands &amp; trails</span>
+          <p>Hong Kong is surprisingly green: hike the Dragon's Back, ferry to Lamma or Cheung Chau for seafood and a slower pace, or take the Ngong Ping cable car to the Big Buddha on Lantau.</p>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="wrap">
+    <div>
+      <span class="stampfoot">justgotochina.com · city file 02 / hong kong</span><br />
+      A living guide. Hong Kong's rules differ from the mainland's — last checked June 2026.
+    </div>
+    <div class="stampfoot"><a href="index.html">Shenzhen file →</a> · more cities soon</div>
+  </div>
+</footer>
+
+</body>
+</html>
