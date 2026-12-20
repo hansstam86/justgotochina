@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Map · Shenzhen Wiki</title>
+<meta name="description" content="A community wiki about Shenzhen for makers, founders and sourcing people. Every place has Chinese names to show a taxi driver.">
+<link rel="stylesheet" href="/wiki/assets/css/style.css">
+
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/wiki/"><span class="zh">深圳</span> Shenzhen Wiki</a>
+  <nav>
+    <a href="/wiki/districts/huaqiangbei/">Huaqiangbei</a>
+    <a href="/wiki/features/">Features</a>
+    <a href="/wiki/map/">Map</a>
+    <a href="/wiki/places/">Places</a>
+    <a href="/wiki/topics/">Topics</a>
+    <a href="/wiki/phrasebook/">Phrasebook</a>
+    <a href="/wiki/wanted/">Wanted</a>
+    <a href="/wiki/contribute/">Contribute</a>
+  </nav>
+</header>
+<main class="wrap">
+<h1>Huaqiangbei map <span class="zh">华强北地图</span></h1>
+<p>Every place with coordinates. Filter by type; tap a dot for the page. Dashed dots are approximate positions. Want a route? Try <a href="https://hansstam86.github.io/hqb-routes/">hqb-routes</a>, a walking-route builder for Huaqiangbei on OpenStreetMap footpaths.</p>
+<div id="chips" class="chips"></div>
+<p class="blocks-ctl"><label><input type="checkbox" id="blocks-toggle"> <b>2016 blocks</b> (bunnie's market map matched to buildings; <span style="color:#2f9e44">high</span> / <span style="color:#e68a00">medium</span> / <span style="color:#e03131">low</span> confidence, best guesses; <a href="/wiki/topics/huaqiangbei-2016-field-guide/">table</a>)</label></p>
+<div id="bigmap"></div>
+<p class="legend">Map data © OpenStreetMap contributors. Most coordinates come from OSM; a few are approximate and marked as such on each page.</p>
+
+
+<h2>Not on the map yet (10)</h2>
+<p>We know these exist from sources but couldn't pin them down. If you know the coordinates, edit the page and add <code>lat</code> and <code>lon</code>.</p>
+<ul class="cols">
+<li><a href="/wiki/places/cyber-mart/">Cyber Mart</a> <span class="zh">赛博数码广场 (unverified Chinese name)</span></li><li><a href="/wiki/places/dongmen-pedestrian-street/">Dongmen Pedestrian Street</a> <span class="zh">东门步行街</span></li><li><a href="/wiki/places/duhui-electronic-city/">Duhui Electronic City</a> <span class="zh">都会电子城</span></li><li><a href="/wiki/places/guanlan-printmaking-village/">Guanlan Original Printmaking Village</a> <span class="zh">观澜版画原创产业基地</span></li><li><a href="/wiki/places/huitong-communication-market/">Huitong Communication Market</a> <span class="zh">汇通通信市场</span></li><li><a href="/wiki/places/new-asia-electronics-city/">New Asia International City of Electronics Science and Technology</a> <span class="zh">新亚洲电子商城</span></li><li><a href="/wiki/places/ruiji-puning-cheong-fun/">Ruiji Puning Cheong Fun</a> <span class="zh">锐记普宁肠粉</span></li><li><a href="/wiki/places/seg-communication-market/">SEG Communication Market</a> <span class="zh">赛格通信市场</span></li><li><a href="/wiki/places/tongtiandi-communication-market/">Tongtiandi Communication Market</a> <span class="zh">通天地通讯城</span></li><li><a href="/wiki/places/wanshang-computer-city/">Wanshang Computer City</a> <span class="zh">万商电脑城</span></li>
+</ul>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+<script>
+window.PLACES = [
+{"name_en": "9-Square Shopping Mall (AVIC Center / Junshang)", "name_zh": "九方购物中心 (中航城君尚购物中心)", "type": "mall", "lat": 22.54511, "lon": 114.07784, "status": "stub", "coords": "osm", "url": "/wiki/places/9-square-shopping-mall/", "thumb": null},
+{"name_en": "Baishizhou", "name_zh": "白石洲", "type": "village", "lat": 22.5367, "lon": 113.9633, "status": "good", "coords": "approx", "url": "/wiki/places/baishizhou/", "thumb": "/wiki/assets/img/baishizhou/baishizhou-street-t.jpg"},
+{"name_en": "Bank of Communications Building / Century Place", "name_zh": "交通银行大厦 / 世纪汇", "type": "mall", "lat": 22.54397, "lon": 114.07836, "status": "stub", "coords": "osm", "url": "/wiki/places/bank-of-communications-building/", "thumb": null},
+{"name_en": "Baohua Building", "name_zh": "宝华大厦", "type": "market", "lat": 22.5447, "lon": 114.0823, "status": "stub", "coords": "osm", "url": "/wiki/places/baohua-building/", "thumb": null},
+{"name_en": "Bijiashan Park", "name_zh": "笔架山公园", "type": "park", "lat": 22.5651644, "lon": 114.0764651, "status": "good", "coords": "osm", "url": "/wiki/places/bijiashan-park/", "thumb": "/wiki/assets/img/bijiashan-park/bijiashan-park-view-t.jpg"},
+{"name_en": "BYD Pingshan Headquarters", "name_zh": "比亚迪总部(坪山)", "type": "campus", "lat": 22.6809, "lon": 114.3559, "status": "basic", "coords": "osm", "url": "/wiki/places/byd-pingshan-headquarters/", "thumb": "/wiki/assets/img/byd-pingshan-headquarters/byd-pingshan-headquarters-t.jpg"},
+{"name_en": "Chung Ying Street", "name_zh": "中英街", "type": "village", "lat": 22.5479, "lon": 114.227, "status": "good", "coords": "osm", "url": "/wiki/places/chung-ying-street/", "thumb": "/wiki/assets/img/chung-ying-street/chung-ying-street-sign-t.jpg"},
+{"name_en": "Cyber Mart", "name_zh": "赛博数码广场 (unverified Chinese name)", "type": "market", "lat": 0, "lon": 0, "status": "stub", "coords": "none", "url": "/wiki/places/cyber-mart/", "thumb": null},
+{"name_en": "Dafen Art Museum", "name_zh": "大芬美术馆", "type": "village", "lat": 22.6126, "lon": 114.1335, "status": "good", "coords": "osm", "url": "/wiki/places/dafen-art-museum/", "thumb": "/wiki/assets/img/dafen/dafen-art-museum-t.jpg"},
+{"name_en": "Dafen Oil Painting Street", "name_zh": "大芬油画街", "type": "village", "lat": 22.6127, "lon": 114.1319, "status": "good", "coords": "osm", "url": "/wiki/places/dafen-oil-painting-street/", "thumb": "/wiki/assets/img/dafen/dafen-shopfronts-t.jpg"},
+{"name_en": "Dafen Oil Painting Village", "name_zh": "大芬油画村", "type": "village", "lat": 22.6126, "lon": 114.1317, "status": "good", "coords": "osm", "url": "/wiki/places/dafen-oil-painting-village/", "thumb": "/wiki/assets/img/dafen/dafen-sign-t.jpg"},
+{"name_en": "Dafen Station", "name_zh": "大芬站", "type": "metro", "lat": 22.6167, "lon": 114.1331, "status": "good", "coords": "osm", "url": "/wiki/places/dafen-station/", "thumb": null},
+{"name_en": "Dalang Fashion Town", "name_zh": "大浪时尚小镇", "type": "village", "lat": 22.7, "lon": 113.9842, "status": "good", "coords": "osm", "url": "/wiki/places/dalang-fashion-town/", "thumb": "/wiki/assets/img/dalang-fashion-town/dalang-street-t.jpg"},
+{"name_en": "Dameisha and Xiaomeisha beaches", "name_zh": "大梅沙海滨公园", "type": "park", "lat": 22.5944, "lon": 114.3026, "status": "good", "coords": "osm", "url": "/wiki/places/dameisha-beach/", "thumb": "/wiki/assets/img/dameisha-beach/dameisha-beach-t.jpg"},
+{"name_en": "Dapeng Fortress", "name_zh": "大鹏所城", "type": "landmark", "lat": 22.5979, "lon": 114.5077, "status": "basic", "coords": "osm", "url": "/wiki/places/dapeng-fortress/", "thumb": "/wiki/assets/img/dapeng-fortress/dapeng-fortress-gate-t.jpg"},
+{"name_en": "Dawan Shiju (Dawan Ancestral Residence)", "name_zh": "大万世居", "type": "landmark", "lat": 22.68377, "lon": 114.33789, "status": "basic", "coords": "osm", "url": "/wiki/places/dawan-shiju/", "thumb": null},
+{"name_en": "Dongmen Pedestrian Street", "name_zh": "东门步行街", "type": "street", "lat": 0, "lon": 0, "status": "basic", "coords": "none", "url": "/wiki/places/dongmen-pedestrian-street/", "thumb": "/wiki/assets/img/dongmen-pedestrian-street/dongmen-evening-market-t.jpg"},
+{"name_en": "Duhui Electronic City", "name_zh": "都会电子城", "type": "market", "lat": 0, "lon": 0, "status": "stub", "coords": "none", "url": "/wiki/places/duhui-electronic-city/", "thumb": null},
+{"name_en": "Electronic Technology Building", "name_zh": "电子科技大厦", "type": "market", "lat": 22.54413, "lon": 114.08368, "status": "stub", "coords": "osm", "url": "/wiki/places/electronic-technology-building/", "thumb": null},
+{"name_en": "Feiyang Times Building", "name_zh": "飞扬时代大厦", "type": "market", "lat": 22.54203, "lon": 114.08449, "status": "stub", "coords": "osm", "url": "/wiki/places/feiyang-times-building/", "thumb": null},
+{"name_en": "Futian Mangrove Nature Reserve and Eco Park", "name_zh": "福田红树林自然保护区 / 福田红树林生态公园", "type": "park", "lat": 22.5118181, "lon": 114.0347317, "status": "good", "coords": "osm", "url": "/wiki/places/futian-mangrove-nature-reserve/", "thumb": "/wiki/assets/img/futian-mangrove-nature-reserve/futian-mangrove-entrance-t.jpg"},
+{"name_en": "Futian Port", "name_zh": "福田口岸", "type": "port", "lat": 22.51842, "lon": 114.06406, "status": "basic", "coords": "osm", "url": "/wiki/places/futian-port/", "thumb": "/wiki/assets/img/futian-port/futian-port-building-t.jpg"},
+{"name_en": "Futian railway station", "name_zh": "福田站", "type": "metro", "lat": 22.54229, "lon": 114.04965, "status": "basic", "coords": "osm", "url": "/wiki/places/futian-railway-station/", "thumb": "/wiki/assets/img/futian-railway-station/futian-railway-station-sign-t.jpg"},
+{"name_en": "Gaokede Building (closed)", "name_zh": "高科德大厦", "type": "lost", "lat": 22.5466, "lon": 114.0799, "status": "stub", "coords": "approx", "url": "/wiki/places/gaokede-building/", "thumb": null},
+{"name_en": "Guangming Farm Grand View Garden", "name_zh": "光明农场大观园", "type": "park", "lat": 22.7634, "lon": 113.9563, "status": "basic", "coords": "osm", "url": "/wiki/places/guangming-farm/", "thumb": null},
+{"name_en": "Guanlan Original Printmaking Village", "name_zh": "观澜版画原创产业基地", "type": "museum", "lat": 0, "lon": 0, "status": "basic", "coords": "none", "url": "/wiki/places/guanlan-printmaking-village/", "thumb": "/wiki/assets/img/guanlan-printmaking-village/guanlan-printmaking-gate-t.jpg"},
+{"name_en": "Hampton by Hilton Shenzhen Futian Huaqiangbei", "name_zh": "深圳福田华强北希尔顿欢朋酒店", "type": "hotel", "lat": 22.54717, "lon": 114.0869, "status": "stub", "coords": "approx", "url": "/wiki/places/hampton-futian-huaqiangbei/", "thumb": null},
+{"name_en": "Hehu New Residence (Crane Lake Hakka Walled Village)", "name_zh": "鹤湖新居", "type": "museum", "lat": 22.73053, "lon": 114.26126, "status": "basic", "coords": "osm", "url": "/wiki/places/hehu-hakka-village/", "thumb": null},
+{"name_en": "Henggang Eyewear Cluster", "name_zh": "横岗眼镜产业集群", "type": "village", "lat": 22.647, "lon": 114.195, "status": "good", "coords": "approx", "url": "/wiki/places/henggang-eyewear-cluster/", "thumb": null},
+{"name_en": "Huaqiang Electronic World", "name_zh": "华强电子世界", "type": "market", "lat": 22.54424, "lon": 114.08096, "status": "basic", "coords": "osm", "url": "/wiki/places/huaqiang-electronic-world/", "thumb": "/wiki/assets/img/huaqiang-electronic-world/huaqiang-electronic-world-entrance-t.jpg"},
+{"name_en": "Huaqiang North Metro Commercial Street", "name_zh": "华强北地铁商业街", "type": "street", "lat": 22.54918, "lon": 114.0815, "status": "basic", "coords": "osm", "url": "/wiki/places/huaqiang-north-metro-street/", "thumb": null},
+{"name_en": "Huaqiang North Station", "name_zh": "华强北站", "type": "metro", "lat": 22.54627, "lon": 114.08062, "status": "basic", "coords": "osm", "url": "/wiki/places/huaqiang-north-station/", "thumb": "/wiki/assets/img/huaqiang-north-station/huaqiang-north-station-platform-t.jpg"},
+{"name_en": "Huaqiang Plaza Hotel", "name_zh": "华强广场酒店", "type": "hotel", "lat": 22.54659, "lon": 114.08087, "status": "stub", "coords": "osm", "url": "/wiki/places/huaqiang-plaza-hotel/", "thumb": null},
+{"name_en": "Huaqiang Plaza", "name_zh": "华强广场", "type": "mall", "lat": 22.54575, "lon": 114.08108, "status": "stub", "coords": "osm", "url": "/wiki/places/huaqiang-plaza/", "thumb": null},
+{"name_en": "Huaqiang Road Pedestrian Street", "name_zh": "华强路步行街", "type": "street", "lat": 22.54743, "lon": 114.08185, "status": "good", "coords": "osm", "url": "/wiki/places/huaqiang-road-pedestrian-street/", "thumb": "/wiki/assets/img/huaqiangbei/huaqiangbei-walking-street-2019-t.jpg"},
+{"name_en": "Huaqiang Road Station", "name_zh": "华强路站", "type": "metro", "lat": 22.54304, "lon": 114.07994, "status": "basic", "coords": "osm", "url": "/wiki/places/huaqiang-road-station/", "thumb": null},
+{"name_en": "Huaqiang South Station", "name_zh": "华强南站", "type": "metro", "lat": 22.53997, "lon": 114.08165, "status": "stub", "coords": "osm", "url": "/wiki/places/huaqiang-south-station/", "thumb": null},
+{"name_en": "Huawei Bantian Campus", "name_zh": "华为坂田基地", "type": "campus", "lat": 22.6421, "lon": 114.0535, "status": "basic", "coords": "osm", "url": "/wiki/places/huawei-bantian-campus/", "thumb": "/wiki/assets/img/huawei-bantian-campus/huawei-bantian-campus-t.jpg"},
+{"name_en": "Huaxin Station", "name_zh": "华新站", "type": "metro", "lat": 22.55179, "lon": 114.08177, "status": "stub", "coords": "osm", "url": "/wiki/places/huaxin-station/", "thumb": null},
+{"name_en": "Hubei Old Village", "name_zh": "湖贝古村", "type": "village", "lat": 22.5445, "lon": 114.118, "status": "good", "coords": "approx", "url": "/wiki/places/hubei-old-village/", "thumb": null},
+{"name_en": "Huitong Communication Market", "name_zh": "汇通通信市场", "type": "market", "lat": 0, "lon": 0, "status": "stub", "coords": "none", "url": "/wiki/places/huitong-communication-market/", "thumb": null},
+{"name_en": "Lianhuashan Park", "name_zh": "莲花山公园", "type": "park", "lat": 22.55663, "lon": 114.05324, "status": "good", "coords": "osm", "url": "/wiki/places/lianhuashan-park/", "thumb": "/wiki/assets/img/lianhuashan-park/lianhuashan-park-entrance-t.jpg"},
+{"name_en": "Longsheng Accessories City", "name_zh": "龙胜配件城", "type": "market", "lat": 22.54603, "lon": 114.08366, "status": "basic", "coords": "osm", "url": "/wiki/places/longsheng-accessories-city/", "thumb": null},
+{"name_en": "Luohu Port", "name_zh": "罗湖口岸", "type": "port", "lat": 22.53108, "lon": 114.11331, "status": "basic", "coords": "osm", "url": "/wiki/places/luohu-port/", "thumb": "/wiki/assets/img/luohu-port/luohu-port-front-2023-t.jpg"},
+{"name_en": "Manhar Commercial Plaza", "name_zh": "曼哈商业广场", "type": "market", "lat": 22.54829, "lon": 114.08255, "status": "stub", "coords": "osm", "url": "/wiki/places/manhar-commercial-plaza/", "thumb": "/wiki/assets/img/manhar-commercial-plaza/manhar-commercial-plaza-t.jpg"},
+{"name_en": "Mingtong Digital City", "name_zh": "明通数码城", "type": "market", "lat": 22.54776, "lon": 114.08341, "status": "stub", "coords": "osm", "url": "/wiki/places/mingtong-digital-city/", "thumb": "/wiki/assets/img/mingtong-digital-city/mingtong-digital-city-street-t.jpg"},
+{"name_en": "Modern Window Digital Plaza", "name_zh": "现代之窗数码广场", "type": "market", "lat": 22.54649, "lon": 114.08227, "status": "stub", "coords": "osm", "url": "/wiki/places/modern-window-digital-plaza/", "thumb": "/wiki/assets/img/modern-window-digital-plaza/modern-window-plaza-entrance-t.jpg"},
+{"name_en": "MOI (Maoye) Department Store", "name_zh": "茂业百货", "type": "mall", "lat": 22.54833, "lon": 114.08097, "status": "stub", "coords": "osm", "url": "/wiki/places/moi-department-store/", "thumb": null},
+{"name_en": "Nantou Ancient City (Xin'an Ancient City)", "name_zh": "南头古城", "type": "village", "lat": 22.5462, "lon": 113.9159, "status": "good", "coords": "osm", "url": "/wiki/places/nantou-ancient-city/", "thumb": null},
+{"name_en": "New Asia International City of Electronics Science and Technology", "name_zh": "新亚洲电子商城", "type": "market", "lat": 0, "lon": 0, "status": "stub", "coords": "none", "url": "/wiki/places/new-asia-electronics-city/", "thumb": null},
+{"name_en": "OCT Loft (OCT-LOFT Creative Culture Park)", "name_zh": "华侨城创意文化园", "type": "village", "lat": 22.5412, "lon": 113.9886, "status": "good", "coords": "osm", "url": "/wiki/places/oct-loft/", "thumb": "/wiki/assets/img/oct-loft/oct-loft-building-t.jpg"},
+{"name_en": "Pavilion Hotel", "name_zh": "圣廷苑酒店", "type": "hotel", "lat": 22.55154, "lon": 114.08468, "status": "stub", "coords": "approx", "url": "/wiki/places/pavilion-hotel/", "thumb": null},
+{"name_en": "Ping An Finance Centre (Free Sky observation deck)", "name_zh": "平安金融中心", "type": "tower", "lat": 22.53641, "lon": 114.05047, "status": "good", "coords": "osm", "url": "/wiki/places/ping-an-finance-centre/", "thumb": "/wiki/assets/img/ping-an-finance-centre/ping-an-finance-centre-skyline-t.jpg"},
+{"name_en": "Pinghu South Logistics Hub", "name_zh": "平湖南物流枢纽", "type": "port", "lat": 22.66048, "lon": 114.1308, "status": "basic", "coords": "osm", "url": "/wiki/places/pinghu-south-logistics-hub/", "thumb": null},
+{"name_en": "Qiyou Capsule Youth Hostel", "name_zh": "栖游青年旅舍", "type": "hostel", "lat": 22.54893, "lon": 114.07711, "status": "stub", "coords": "osm", "url": "/wiki/places/qiyou-capsule-hostel/", "thumb": null},
+{"name_en": "Ruiji Puning Cheong Fun", "name_zh": "锐记普宁肠粉", "type": "food", "lat": 0, "lon": 0, "status": "stub", "coords": "none", "url": "/wiki/places/ruiji-puning-cheong-fun/", "thumb": null},
+{"name_en": "Sangda Building", "name_zh": "桑达大厦", "type": "market", "lat": 22.54746, "lon": 114.08445, "status": "stub", "coords": "osm", "url": "/wiki/places/sangda-building/", "thumb": null},
+{"name_en": "Sea World, Shekou (Minghua ship and Culture and Arts Center)", "name_zh": "海上世界", "type": "landmark", "lat": 22.4848, "lon": 113.9128, "status": "good", "coords": "osm", "url": "/wiki/places/sea-world-shekou/", "thumb": "/wiki/assets/img/sea-world-shekou/sea-world-shekou-plaza-t.jpg"},
+{"name_en": "SEG Communication Market", "name_zh": "赛格通信市场", "type": "market", "lat": 0, "lon": 0, "status": "stub", "coords": "none", "url": "/wiki/places/seg-communication-market/", "thumb": "/wiki/assets/img/seg-communication-market/seg-communication-market-sign-t.jpg"},
+{"name_en": "SEG Electronics Market", "name_zh": "赛格电子市场", "type": "market", "lat": 22.54395, "lon": 114.0822, "status": "good", "coords": "osm", "url": "/wiki/places/seg-electronics-market/", "thumb": "/wiki/assets/img/seg-plaza/seg-plaza-market-t.jpg"},
+{"name_en": "SEG Plaza", "name_zh": "赛格广场", "type": "tower", "lat": 22.54406, "lon": 114.08234, "status": "good", "coords": "osm", "url": "/wiki/places/seg-plaza/", "thumb": "/wiki/assets/img/seg-plaza/seg-plaza-market-t.jpg"},
+{"name_en": "7 Days Inn (Tongxinling side)", "name_zh": "7天酒店", "type": "hotel", "lat": 22.55006, "lon": 114.08837, "status": "stub", "coords": "osm", "url": "/wiki/places/seven-days-inn-tongxinling/", "thumb": null},
+{"name_en": "Shajing Ancient Market", "name_zh": "沙井古墟", "type": "street", "lat": 22.7472, "lon": 113.8033, "status": "basic", "coords": "osm", "url": "/wiki/places/shajing-ancient-market/", "thumb": null},
+{"name_en": "Shanghai Hotel", "name_zh": "上海宾馆", "type": "hotel", "lat": 22.54387, "lon": 114.07683, "status": "stub", "coords": "osm", "url": "/wiki/places/shanghai-hotel/", "thumb": null},
+{"name_en": "Shangjian Space Capsule Inn", "name_zh": "(Chinese name not in OSM)", "type": "hostel", "lat": 22.54946, "lon": 114.08235, "status": "stub", "coords": "osm", "url": "/wiki/places/shangjian-space-capsule-inn/", "thumb": null},
+{"name_en": "Shanshui Trends Hotel", "name_zh": "山水时尚酒店", "type": "hotel", "lat": 22.54674, "lon": 114.08385, "status": "stub", "coords": "osm", "url": "/wiki/places/shanshui-trends-hotel/", "thumb": null},
+{"name_en": "Shenzhen Bao'an International Airport (SZX)", "name_zh": "深圳宝安国际机场", "type": "landmark", "lat": 22.6411, "lon": 113.8027, "status": "basic", "coords": "osm", "url": "/wiki/places/shenzhen-bao-an-airport/", "thumb": "/wiki/assets/img/shenzhen-bao-an-airport/shenzhen-bao-an-airport-terminal3-t.jpg"},
+{"name_en": "Shenzhen Bay Park and the bay promenade", "name_zh": "深圳湾公园", "type": "park", "lat": 22.524592, "lon": 113.9879591, "status": "good", "coords": "osm", "url": "/wiki/places/shenzhen-bay-park/", "thumb": "/wiki/assets/img/shenzhen-bay-park/shenzhen-bay-park-promenade-t.jpg"},
+{"name_en": "Shenzhen Bay Port", "name_zh": "深圳湾口岸", "type": "port", "lat": 22.501, "lon": 113.9457, "status": "basic", "coords": "osm", "url": "/wiki/places/shenzhen-bay-port/", "thumb": "/wiki/assets/img/shenzhen-bay-port/shenzhen-bay-port-night-t.jpg"},
+{"name_en": "Shenzhen Civic Center and the central axis", "name_zh": "深圳市民中心", "type": "landmark", "lat": 22.5463725, "lon": 114.0545223, "status": "good", "coords": "osm", "url": "/wiki/places/shenzhen-civic-center/", "thumb": "/wiki/assets/img/shenzhen-civic-center/shenzhen-civic-center-plaza-t.jpg"},
+{"name_en": "Shenzhen Library and Concert Hall", "name_zh": "深圳图书馆 / 深圳音乐厅", "type": "landmark", "lat": 22.5486031, "lon": 114.0520527, "status": "good", "coords": "osm", "url": "/wiki/places/shenzhen-library-concert-hall/", "thumb": "/wiki/assets/img/shenzhen-library-concert-hall/shenzhen-library-concert-hall-street-t.jpg"},
+{"name_en": "Shenzhen Museum (History and Folklore Museum, Civic Center)", "name_zh": "深圳博物馆（历史民俗馆）", "type": "museum", "lat": 22.5462992, "lon": 114.0566279, "status": "good", "coords": "osm", "url": "/wiki/places/shenzhen-museum/", "thumb": "/wiki/assets/img/shenzhen-museum/shenzhen-museum-building-t.jpg"},
+{"name_en": "Shenzhen North Station", "name_zh": "深圳北站", "type": "station", "lat": 22.612, "lon": 114.0239, "status": "basic", "coords": "osm", "url": "/wiki/places/shenzhen-north-station/", "thumb": "/wiki/assets/img/shenzhen-north-station/shenzhen-north-station-sign-t.jpg"},
+{"name_en": "Shenzhen Railway Station", "name_zh": "深圳站", "type": "landmark", "lat": 22.53449, "lon": 114.11211, "status": "basic", "coords": "osm", "url": "/wiki/places/shenzhen-railway-station/", "thumb": "/wiki/assets/img/shenzhen-railway-station/shenzhen-railway-station-east-facade-t.jpg"},
+{"name_en": "Shenzhen World Exhibition & Convention Center", "name_zh": "深圳国际会展中心", "type": "landmark", "lat": 22.7012, "lon": 113.7693, "status": "basic", "coords": "osm", "url": "/wiki/places/shenzhen-world-exhibition-center/", "thumb": "/wiki/assets/img/shenzhen-world-exhibition-center/shenzhen-world-exhibition-center-t.jpg"},
+{"name_en": "Shuibei Jewelry District", "name_zh": "水贝珠宝产业区", "type": "village", "lat": 22.5722, "lon": 114.1195, "status": "good", "coords": "approx", "url": "/wiki/places/shuibei-jewelry-district/", "thumb": null},
+{"name_en": "Shun Hing Square (Diwang Building)", "name_zh": "信兴广场（地王大厦）", "type": "tower", "lat": 22.54531, "lon": 114.10554, "status": "good", "coords": "osm", "url": "/wiki/places/shun-hing-square/", "thumb": "/wiki/assets/img/shun-hing-square/shun-hing-square-skyline-t.jpg"},
+{"name_en": "Shenzhen Talent Park", "name_zh": "人才公园", "type": "park", "lat": 22.5148809, "lon": 113.9383043, "status": "good", "coords": "osm", "url": "/wiki/places/talent-park/", "thumb": "/wiki/assets/img/talent-park/talent-park-lake-t.jpg"},
+{"name_en": "Tongtiandi Communication Market", "name_zh": "通天地通讯城", "type": "market", "lat": 0, "lon": 0, "status": "stub", "coords": "none", "url": "/wiki/places/tongtiandi-communication-market/", "thumb": null},
+{"name_en": "Tongxinling Station", "name_zh": "通新岭站", "type": "metro", "lat": 22.55172, "lon": 114.09101, "status": "stub", "coords": "osm", "url": "/wiki/places/tongxinling-station/", "thumb": null},
+{"name_en": "TroubleMaker Shenzhen", "name_zh": "中电广场大厦 D座 405室 (building name)", "type": "makerspace", "lat": 22.544197, "lon": 114.083193, "status": "good", "coords": "from their contact page", "url": "/wiki/places/troublemaker-shenzhen/", "thumb": null},
+{"name_en": "Shenzhen Universiade Sports Centre", "name_zh": "深圳大运中心", "type": "landmark", "lat": 22.6971, "lon": 114.2122, "status": "basic", "coords": "approx", "url": "/wiki/places/universiade-sports-centre/", "thumb": null},
+{"name_en": "Vienna Hotel (west side)", "name_zh": "维也纳酒店", "type": "hotel", "lat": 22.53986, "lon": 114.07552, "status": "stub", "coords": "osm", "url": "/wiki/places/vienna-hotel-huaqiang/", "thumb": null},
+{"name_en": "Wanshang Computer City", "name_zh": "万商电脑城", "type": "market", "lat": 0, "lon": 0, "status": "stub", "coords": "none", "url": "/wiki/places/wanshang-computer-city/", "thumb": null},
+{"name_en": "Window of the World", "name_zh": "世界之窗", "type": "landmark", "lat": 22.5375, "lon": 113.9686, "status": "good", "coords": "osm", "url": "/wiki/places/window-of-the-world/", "thumb": "/wiki/assets/img/window-of-the-world/window-of-the-world-lake-t.jpg"},
+{"name_en": "Wutong Mountain (Da Wutong, 943.7 m)", "name_zh": "梧桐山", "type": "park", "lat": 22.582268, "lon": 114.2146672, "status": "good", "coords": "approx", "url": "/wiki/places/wutong-mountain/", "thumb": "/wiki/assets/img/utong-mountain/utong-mountain-peaks-t.jpg"},
+{"name_en": "Xianhu Botanical Garden (Fairy Lake)", "name_zh": "仙湖植物园", "type": "park", "lat": 22.5807888, "lon": 114.1757386, "status": "good", "coords": "osm", "url": "/wiki/places/xianhu-botanical-garden/", "thumb": "/wiki/assets/img/xianhu-botanical-garden/xianhu-botanical-garden-gate-t.jpg"},
+{"name_en": "Xiaomeisha", "name_zh": "小梅沙", "type": "park", "lat": 22.6045, "lon": 114.3211, "status": "basic", "coords": "osm", "url": "/wiki/places/xiaomeisha/", "thumb": null},
+{"name_en": "Xichong Beach", "name_zh": "西涌海滩", "type": "park", "lat": 22.4804412, "lon": 114.5246573, "status": "good", "coords": "osm", "url": "/wiki/places/xichong-beach/", "thumb": "/wiki/assets/img/xichong-beach/xichong-beach-sunset-t.jpg"},
+{"name_en": "Yantian Port", "name_zh": "盐田港", "type": "port", "lat": 22.574, "lon": 114.2749, "status": "basic", "coords": "osm", "url": "/wiki/places/yantian-port/", "thumb": "/wiki/assets/img/yantian-port/yantian-port-ships-t.jpg"},
+{"name_en": "Yuanwang Digital Mall", "name_zh": "远望数码商城", "type": "market", "lat": 22.54739, "lon": 114.0823, "status": "basic", "coords": "osm", "url": "/wiki/places/yuanwang-digital-mall/", "thumb": "/wiki/assets/img/yuanwang-digital-mall/yuanwang-digital-mall-front-t.jpg"},
+{"name_en": "Zhenhua Digital City", "name_zh": "振华数码城", "type": "market", "lat": 22.54819, "lon": 114.08341, "status": "stub", "coords": "osm", "url": "/wiki/places/zhenhua-digital-city/", "thumb": null}
+
+].map(function(p){ if(!p.lat) { p.lat = null; p.lon = null; } return p; });
+</script>
+<script>
+window.BLOCKS_URL = "/wiki/topics/huaqiangbei-2016-field-guide/";
+window.BLOCKS = [
+{"code": "1A", "conf": "medium", "lat": 22.54833, "lon": 114.08097, "area": false, "now": "MOI Department Store", "zh": "茂业百货", "what": "Fashion (not electronics) mall; restaurants in the basement", "url": "/wiki/places/moi-department-store/"},
+{"code": "2A", "conf": "high", "lat": 22.54739, "lon": 114.0823, "area": false, "now": "Yuanwang Digital Mall", "zh": "远望数码城", "what": "Phone commodity exchange (2F-3F)", "url": "/wiki/places/yuanwang-digital-mall/"},
+{"code": "2B", "conf": "low", "lat": 22.5476, "lon": 114.0827, "area": false, "now": "Unmatched (area between Yuanwang and Mingtong; maybe Mingtong Mobile Accessories City 明通手机配件城)", "zh": "", "what": "Phone repair shops, accessories, phone-shipping vendors", "url": null},
+{"code": "2C", "conf": "high", "lat": 22.54779, "lon": 114.08332, "area": false, "now": "Mingtong Digital City", "zh": "明通数码城", "what": "Wholesale of local phones, copies, second-hand", "url": "/wiki/places/mingtong-digital-city/"},
+{"code": "3A", "conf": "medium", "lat": 22.54746, "lon": 114.08445, "area": false, "now": "Sangda Building", "zh": "桑达大厦", "what": "Tablets (ground floor OEM tablets, upper floors parts)", "url": "/wiki/places/sangda-building/"},
+{"code": "4A", "conf": "high", "lat": 22.54397, "lon": 114.07836, "area": false, "now": "Bank of Communications Building / Century Place", "zh": "交通银行大厦 / 世纪汇", "what": "Bank building; Century mall with sit-down restaurants", "url": "/wiki/places/bank-of-communications-building/"},
+{"code": "5A", "conf": "high", "lat": 22.54657, "lon": 114.08087, "area": false, "now": "Huaqiang Plaza Hotel", "zh": "华强广场酒店", "what": "Landmark hotel, Starbucks on the ground floor", "url": "/wiki/places/huaqiang-plaza-hotel/"},
+{"code": "5B", "conf": "low", "lat": 22.54567, "lon": 114.08108, "area": false, "now": "Huaqiang Plaza (alternative: the north part of Huaqiang Electronic World)", "zh": "华强广场", "what": "International LED market (5F-6F LED lighting)", "url": "/wiki/places/huaqiang-plaza/"},
+{"code": "5C", "conf": "medium", "lat": 22.54424, "lon": 114.08096, "area": false, "now": "Huaqiang Electronic World", "zh": "华强电子世界", "what": "Laptops and laptop parts, up to 4F; entrance next to the Huaqiang Road metro exit", "url": "/wiki/places/huaqiang-electronic-world/"},
+{"code": "5D", "conf": "medium", "lat": 22.5443, "lon": 114.0801, "area": true, "now": "Duhui Electronic City (position read off the map; OSM has no building by that name)", "zh": "都会电子城", "what": "Tools, BGA rework, test equipment (3F)", "url": "/wiki/places/duhui-electronic-city/"},
+{"code": "5E", "conf": "medium", "lat": 22.5466, "lon": 114.0799, "area": true, "now": "Gaokede Building (closed 2019; OSM now shows 创新园 at this spot, unverified link)", "zh": "高科德大厦", "what": "\"Golconda\": 3F-4F overstock and second-hand LCD panels; food stalls on the north side", "url": "/wiki/places/gaokede-building/"},
+{"code": "6A", "conf": "high", "lat": 22.54406, "lon": 114.08234, "area": false, "now": "SEG Plaza", "zh": "赛格广场", "what": "Octagonal landmark; components on 1F-2F", "url": "/wiki/places/seg-plaza/"},
+{"code": "6B", "conf": "medium", "lat": 22.54413, "lon": 114.08368, "area": false, "now": "Electronic Technology Building (电子科技大厦, with the D wing)", "zh": "电子科技大厦", "what": "Batteries, power banks, flash drives; first market on the left going north on Huafabei Road", "url": "/wiki/places/electronic-technology-building/"},
+{"code": "6C", "conf": "high", "lat": 22.5447, "lon": 114.0823, "area": false, "now": "Baohua Building", "zh": "宝华大厦", "what": "Smart wearables", "url": "/wiki/places/baohua-building/"},
+{"code": "6D", "conf": "low", "lat": 22.54539, "lon": 114.0824, "area": false, "now": "SEG Industrial Building (赛格工业大厦); could be swapped with 6E", "zh": "赛格工业大厦", "what": "Surveillance / security gear", "url": null},
+{"code": "6E", "conf": "low", "lat": 22.54579, "lon": 114.08232, "area": false, "now": "SEG Economic Building (赛格经济大厦); could be swapped with 6D", "zh": "赛格经济大厦", "what": "Surveillance / security gear", "url": null},
+{"code": "6F", "conf": "low", "lat": 22.5458, "lon": 114.0829, "area": true, "now": "Unmatched (\"shipping alley\", an alley, not a building; somewhere between the SEG Economic Building and Longsheng)", "zh": "", "what": "Domestic carriers, air-freight consolidators, packing supplies", "url": null},
+{"code": "8A", "conf": "low", "lat": 22.5428, "lon": 114.0807, "area": true, "now": "Unmatched underground market at Huaqiang Road station exit D (position from the exit)", "zh": "", "what": "Underground market for Android phone parts", "url": null},
+{"code": "9A", "conf": "low", "lat": 22.5429, "lon": 114.0833, "area": true, "now": "Unmatched (south of Shennan Road, between Huaqiang South Rd and Huafa South Rd; maybe Tongtiandi 通天地, no address known)", "zh": "", "what": "\"Recycling\": stripped chips, camera and LCD scrap by the kilo", "url": null},
+{"code": "10A", "conf": "medium", "lat": 22.54212, "lon": 114.08443, "area": false, "now": "Feiyang Times Building", "zh": "飞扬时代大厦", "what": "Phone parts (2F-3F), McDonald's on the corner, escalator on Huafabei Road", "url": "/wiki/places/feiyang-times-building/"}
+
+];
+</script>
+<script src="/wiki/assets/js/map.js"></script>
+
+</main>
+<footer class="site-footer">
+  <p>Started by Hans Stam (20 years in Shenzhen). Content CC BY-NC-SA 4.0, code MIT. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.
+  <a href="/wiki/about/">About</a> · <a href="https://github.com/hansstam86/shenzhen-wiki">GitHub</a> · <a href="https://hansstam86.github.io/hqb-routes/">HQB route builder</a></p>
+</footer>
+</body>
+</html>
